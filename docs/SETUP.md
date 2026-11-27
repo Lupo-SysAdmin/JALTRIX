@@ -1,32 +1,44 @@
-# Primer inicio / First run — JALTRIX 1.2
+[![Español](https://img.shields.io/badge/Language-Espa%C3%B1ol-39D3C5?style=for-the-badge)](SETUP.es.md)
 
-Una instalación nueva abre el asistente, sin alertas simuladas. La demostración es una elección explícita. Instalar el paquete gráfico no descarga Snort ni activa captura.
+<a id="primer-inicio--first-run--jaltrix-12"></a>
 
-## 1. Motor
+# First run — JALTRIX 1.2
 
-El asistente busca el ejecutable configurado, `snort` en PATH y el motor administrado; ejecuta `-V` como el usuario del escritorio, con límite de tiempo. Distingue Snort 3, versiones incompatibles, ausencia y errores de ejecución. **Volver a detectar** comprueba otra vez después de instalarlo; **Seleccionar motor…** admite una ruta propia.
+A fresh installation opens the wizard, without simulated alerts. Demo mode is an explicit choice. Installing the GUI package does not download Snort or activate capture.
 
-Si falta, abre la [guía oficial de instalación de Snort 3](https://docs.snort.org/start/installation) o las [descargas oficiales](https://www.snort.org/snort3). Sigue las dependencias y pasos de LibDAQ y Snort para tu distribución. Consulta la versión del paquete disponible antes de instalarlo: `snort` puede designar Snort 2, y no está disponible en todos los repositorios. JALTRIX no agrega repositorios ni ejecuta descargas con privilegios. La instalación del motor es manual, guiada mediante esos enlaces; no hay un instalador universal automático.
+<a id="1-motor"></a>
 
-Comprueba `snort -V` y `snort --daq-list`. Para el servicio propio se exige Snort 3 instalado bajo `/usr` o `/opt`, archivo y directorios propiedad de root sin escritura de grupo/otros, DAQ `afpacket`, systemd, Polkit y `setfacl` (paquete `acl`). Un ejecutable en la carpeta personal se puede usar para reproducción sin privilegios, pero no para el servicio del sistema.
+## 1. Engine
 
-## 2. Sensor existente o nuevo
+The wizard looks for the configured executable, `snort` in PATH and the managed engine; runs `-V` as the desktop user, with a time limit. Distinguishes Snort 3, incompatible versions, absence and execution errors. **Detect again** checks again after installation; **Select engine...** accepts a custom path.
 
-**Existente/externo:** conserva su servicio y reglas. Configura [alert_json en Snort 3](https://docs.snort.org/start/alert_logging) y conecta una copia local o un archivo local legible por tu usuario. No hace falta un motor local para analizar ese archivo. JALTRIX no inicia ni detiene servicios ajenos.
+If it is missing, open the [official Snort 3 installation guide](https://docs.snort.org/start/installation) or [official downloads](https://www.snort.org/snort3). Follow the LibDAQ and Snort dependencies and steps for your distribution. Check the available package version before installing: `snort` may designate Snort 2, and is not available in all repositories. JALTRIX does not add repositories or run privileged downloads. The installation of the engine is manual, guided by these links; There is no automatic universal installer.
 
-**Nuevo:** selecciona interfaz, HOME_NET en CIDR y pega reglas locales de Snort 3. Revisa la operación y autoriza con la ventana nativa del sistema. Se comprueba el motor, DAQ y reglas antes de escribir la configuración. El servicio usa una cuenta dedicada, captura pasiva y permisos limitados. Se crean `/etc/jaltrix`, `/var/log/jaltrix` y `jaltrix-sensor.service`; se concede lectura del registro al usuario que autorizó. El servicio queda detenido y sin arranque automático. No se incluye una colección de reglas de protección; la cobertura depende de las reglas y del tráfico visible.
+Please check `snort -V` and `snort --daq-list`. The managed service requires Snort 3 installed under `/usr` or `/opt`, files and directories owned by root and not writable by group or others, DAQ `afpacket`, systemd, Polkit and `setfacl` (package `acl`). An executable in the personal folder can be used for unprivileged playback, but not for system service.
 
-Un perfil, servicio o directorio de registros existente no se sobrescribe. Si hay una instalación parcial, revisa sus archivos antes de volver a crearla. Un perfil existente tiene acceso a configurar interfaz/HOME_NET y revisar reglas. `lo` observa tráfico del propio equipo; no protege toda la red.
+<a id="2-sensor-existente-o-nuevo"></a>
 
-## 3. Alertas y arranque
+## 2. Existing or new sensor
 
-**Iniciar servicio** y **Iniciar con el sistema** son decisiones independientes. Después pulsa **Conectar alertas de JALTRIX**, o selecciona un `alert_json` existente. Una lectura exitosa, incluso de un archivo vacío, permite abrir la consola real. No garantiza captura: un servicio activo y un archivo legible son estados distintos de haber detectado tráfico. Para verificar el recorrido completo, usa una regla y tráfico de laboratorio autorizados.
+**Existing/external:** keep its service and rules. Configure [alert_json in Snort 3](https://docs.snort.org/start/alert_logging) and connect a local copy or a local file readable by your user. There is no need for a local engine to analyze that file. JALTRIX does not start or stop third-party services.
 
-La última conexión LIVE leída correctamente se recuerda por usuario. Al reabrir se sigue el mismo archivo, sin iniciar ni habilitar servicios. Si falta o pierde permisos, el asistente muestra el problema y mantiene datos reales separados; no cambia a demo. La elección de demo también se recuerda. Una importación REPLAY no reemplaza la conexión LIVE guardada. Las instalaciones anteriores sin preferencia guardada ven el asistente una vez.
+**New:** select interface, HOME_NET in CIDR and paste Snort 3 local rules. Review the operation and authorize with the native system window. It checks the engine, DAQ and rules before writing the configuration. The service uses a dedicated account, passive capture, and limited permissions. `/etc/jaltrix`, `/var/log/jaltrix`, and `jaltrix-sensor.service` are created; read access to the log is granted to the user who authorized it. The service is stopped and without automatic start. A collection of protection rules is not included; Coverage depends on rules and visible traffic.
 
-Puedes volver desde **Configuración → Asistente de configuración**, o `jaltrix --setup`. Cerrar la interfaz no detiene Snort. El recolector independiente conserva sus controles separados en Servicio.
+An existing profile, service, or log directory is not overwritten. If there is a partial installation, check its files before recreating it. An existing profile has access to configure interface/HOME_NET and review rules. `lo` observes traffic from the computer itself; it does not protect the entire network.
 
-# English
+<a id="3-alertas-y-arranque"></a>
+
+## 3. Alerts and boot
+
+**Start Service** and **Start with System** are separate decisions. Then press **Connect JALTRIX Alerts**, or select an existing `alert_json`. A successful read, even of an empty file, allows the actual console to be opened. Does not guarantee capture: an active service and a readable file are different states from having detected traffic. To verify the entire route, use an authorized laboratory rule and traffic.
+
+The last successfully read LIVE connection is remembered per user. When reopening, the same file is followed, without starting or enabling services. If permissions are missing or lost, the wizard displays the problem and keeps actual data separate; It doesn't change to demo. The demo choice is also remembered. A REPLAY import does not replace the saved LIVE connection. Previous installations without saved preference see the wizard once.
+
+You can go back from **Settings → Setup Wizard**, or `jaltrix --setup`. Closing the interface does not stop Snort. The stand-alone collector retains its separate controls in Service.
+
+<a id="english"></a>
+
+# Summary
 
 New installations open the setup assistant with no simulated alerts. Demo is an explicit, remembered choice. The GUI package does not bundle or automatically install Snort. The assistant checks the engine version, links to official installation instructions, and detects it again after manual installation. It can read local alerts from an external sensor without a local engine.
 

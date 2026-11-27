@@ -1,66 +1,86 @@
-# Arquitectura actual — 1.0.0
+[![Español](https://img.shields.io/badge/Language-Espa%C3%B1ol-39D3C5?style=for-the-badge)](ARCHITECTURE.es.md)
 
-PySide6/QML sin privilegios, modelos virtualizados y tareas de ingesta/replay/operaciones fuera del hilo gráfico. `app.py` coordina consultas y revisiones; `advanced.py` expone explorador, telemetría, contexto y planes de respuesta. Se conserva el contrato de eventos normalizado de `snort.py`.
+<a id="arquitectura-actual--100"></a>
 
-`collector.py` es un proceso sin Qt, independiente de la ventana, con unidad systemd de usuario y lock. `AlertStore` ofrece checkpoints, consultas SQL paginadas y retención. `reporting.py` recorre una instantánea de consulta para exportación completa. Triage, casos, propuestas y mapeos usan almacenes separados por modo. Capturas originales se copian y verifican antes de replay; `capture.py` analiza formatos sin ejecutar contenido.
+# Current architecture — 1.0.0
 
-`operations.py` prepara diffs y peticiones; `privileged.py`, instalado y propiedad de root, limita cambios a perfil administrado y tabla nft propia. Autenticación Polkit, precondiciones y validación backend. La aplicación no ejecuta una terminal arbitraria: el panel inferior lee journal acotado. EDR conserva contrato de capacidades y denegación por defecto.
+Unprivileged PySide6/QML, virtualized models, and ingest/replay/operations tasks outside of the GUI thread. `app.py` coordinates queries and triage; `advanced.py` exposes browser, telemetry, context, and response plans. The standardized event contract of `snort.py` is preserved.
 
-`backup.py` genera snapshots SQLite mediante su API de backup, conserva hashes por archivo y restaura sólo en carpetas nuevas. La ingesta usa BEGIN IMMEDIATE para serializar checkpoints entre procesos; índices de SID permiten consultas numéricas sin decodificar toda la fuente.
+`collector.py` is a non-Qt, window-independent process with systemd user unit and lock. `AlertStore` offers checkpoints, paginated SQL queries, and retention. `reporting.py` loops through a query snapshot for full export. Triage, cases, proposals, and mappings use stores separated by mode. Original captures are copied and verified before replay; `capture.py` parses formats without running content.
 
-## Registro histórico de diseño
+`operations.py` prepares diffs and requests; `privileged.py`, installed and owned by root, limits changes to managed profile and own nft table. Polkit authentication, preconditions and backend validation. The application does not run an arbitrary terminal: the bottom panel reads bounded journal. EDR retains capacity contract and denial by default.
 
-# Estado de arquitectura — actualización 0.2.0
+`backup.py` generates SQLite snapshots using its backup API, retains per-file hashes, and restores only to new folders. Ingestion uses BEGIN IMMEDIATE to serialize checkpoints between processes; SID indexes allow numerical queries without decoding the entire source.
 
-La base inicial de abajo es un registro histórico del primer incremento. Actualmente existen adaptadores `snort.py` (JSON/checkpoints), `engine.py` (PCAP/replay/validación), `localization.py`, `response.py` (propuestas/audit) e `integrations/edr.py` (contrato y rechazo por defecto). Un executor de un hilo realiza la lectura/ejecución fuera de la UI; cada tarea abre su propia conexión SQLite. La UI recibe el resultado mediante timer de Qt. Se mantiene el modelo QML virtualizado.
+<a id="registro-histórico-de-diseño"></a>
 
-La ingesta sigue ligada a la ventana: el servicio independiente, paginación SQL, retención, métricas y control activo todavía están pendientes. Ver README, SNORT_SETUP y RESPONSE_ENGINE para capacidades actuales. El motor 3.13.2.0 ya está compilado en un prefijo privado con parches documentados, sin captura del host.
+## Historical design record
 
-Los idiomas es-419/en-US usan catálogo y QTranslator con IDs estables separados del texto presentado; las preferencias se guardan con QSettings. Acerca de lleva autoría Jan Herrera, perfil GitHub y GPL-3.0-or-later local.
+<a id="estado-de-arquitectura--actualización-020"></a>
+
+# Architecture status — update 0.2.0
+
+The initial base below is a historical record of the first increment. Currently there are adapters `snort.py` (JSON/checkpoints), `engine.py` (PCAP/replay/validation), `localization.py`, `response.py` (proposals/audit) and `integrations/edr.py` (contract and default rejection). A single-thread executor performs the read/execute outside of the UI; each task opens its own SQLite connection. The UI receives the result via Qt timer. The virtualized QML model is maintained.
+
+Ingest is still tied to the window: standalone service, SQL paging, retention, metrics, and active monitoring are still pending. See README, SNORT_SETUP and RESPONSE_ENGINE for current capabilities. Engine 3.13.2.0 is already compiled to a private prefix with documented patches, without host capture.
+
+The es-419/en-US languages ​​use catalog and QTranslator with stable IDs separate from the presented text; preferences are saved with QSettings. About is authored by Jan Herrera, GitHub profile and local GPL-3.0-or-later.
 
 ---
 
-# Arquitectura y decisiones — 2026-11-09
+<a id="arquitectura-y-decisiones--2026-11-09"></a>
 
-## Inspección
+# Architecture and decisions — 2026-11-09
 
-Repositorio vacío con Git inicializado, sin commits. Host Kali 2026.3 amd64, Python 3.14.8, PySide6 6.10.3, Qt 6.10.2. Snort desinstalado en la tarea anterior. QEMU, virsh y `/dev/kvm` disponibles; 62 GiB de memoria y aproximadamente 140 GiB libres. No se han creado máquinas virtuales.
+<a id="inspección"></a>
 
-## Decisión de interfaz
+## Inspection
 
-Python + PySide6 + Qt Quick/QML, sin servidor web. QML permite mantener el diseño solicitado; QAbstractListModel limita los delegados a la ventana visible. El prototipo actual mantiene la colección demo en memoria: virtualizar la vista no equivale a paginar una base de datos. La ingesta real requerirá consultas paginadas, agregaciones SQL e hilos/procesos fuera del hilo UI.
+Empty repository with Git initialized, no commits. Host Kali 2026.3 amd64, Python 3.14.8, PySide6 6.10.3, Qt 6.10.2. Uninstalled Snort in the previous task. QEMU, virsh and `/dev/kvm` available; 62 GiB of memory and approximately 140 GiB free. No virtual machines have been created.
 
-Separación actual: `core.py` contiene fixtures, filtros/agregados y almacenamiento demo; `app.py` adapta los datos a Qt; `ui/Main.qml` presenta la interfaz. Estos módulos se dividirán por dominio cuando se incorporen adaptadores reales, evitando anticipar carpetas vacías.
+<a id="decisión-de-interfaz"></a>
 
-## Contrato futuro de detección
+## Interface decision
 
-AlertEvent: source_id, event_id, observed_at, ingested_at, original_timestamp, timestamp_confidence, gid, sid, rev, src_ip, src_port, dst_ip, dst_port, protocol, message, classification, priority, action, raw_record y mode. Campos ausentes nulos. Separar prioridad Snort, severidad derivada y estado de triage.
+Python + PySide6 + Qt Quick/QML, without web server. QML allows you to maintain the requested design; QAbstractListModel limits delegates to the visible window. The current prototype keeps the demo collection in memory: virtualizing the view is not equivalent to paging a database. The actual ingestion will require paginated queries, SQL aggregations, and threads/processes outside of the UI thread.
 
-Identidad de ingesta: fuente + generación de archivo + posición del registro; persistir checkpoint y evento en una misma transacción. Considerar rotación rename/copytruncate, línea incompleta, cuarentena, reinicios y límites de recursos. Una alerta repetida legítima no debe eliminarse por compartir SID/IP.
+Current separation: `core.py` contains fixtures, filters/aggregates and demo storage; `app.py` adapts data to Qt; `ui/Main.qml` presents the interface. These modules will be divided by domain when real adapters are incorporated, avoiding anticipating empty folders.
 
-Motor como proceso separado. Perfiles: conectar instalación existente o instancia administrada con configuración/servicio propios. No modificar automáticamente `/etc/snort`. Primero validar el recorrido offline con un PCAP benigno y una regla de laboratorio.
+<a id="contrato-futuro-de-detección"></a>
 
-Versión inicial candidata: Snort 3.13.2.0, consultada en https://www.snort.org/downloads y https://github.com/snort3/snort3/releases/tag/3.13.2.0. No instalada ni probada en este hito. Revisar dependencias y reglas compatibles antes de construir. Logger: https://docs.snort.org/start/alert_logging. Qt: https://doc.qt.io/qtforpython-6/PySide6/QtQml/QQmlApplicationEngine.html.
+## Future detection contract
 
-## Respuesta e investigación
+AlertEvent: source_id, event_id, observed_at, ingested_at, original_timestamp, timestamp_confidence, gid, sid, rev, src_ip, src_port, dst_ip, dst_port, protocol, message, classification, priority, action, raw_record and mode. Missing fields are null. Keep Snort priority, derived severity, and triage state separate.
 
-El núcleo futuro separará política, planificación, ejecución, verificación y reversión de la UI. Contratos requeridos: ResponseCommand, ActionTarget, Capability, PolicyDecision, ActionPlan, ExecutionResult, VerificationResult, RollbackPlan, AuditEvent y CaseRecord. No implementados todavía.
+Ingestion identity: source + file generation + record position; persist checkpoint and event in the same transaction. Consider rename/copytruncate rotation, incomplete line, quarantine, restarts, and resource limits. A legitimate repeat alert should not be removed due to SID/IP sharing.
 
-Cada operación persistirá identidad, actor, alcance, justificación, clave de idempotencia y referencias de evidencia. Estados: unavailable, planned, awaiting approval, queued, running, verified, failed, partial, unknown, reverted y expired. El cierre de la UI no cancelará inadvertidamente un TTL o una reversión: jobs persistentes en servicio separado.
+Engine as a separate process. Profiles: connect existing installation or managed instance with own configuration/service. Do not automatically modify `/etc/snort`. First validate the offline traversal with a benign PCAP and a laboratory rule.
 
-Orden: PCAP y casos; excepciones de triage y reglas en borrador; nftables en laboratorio aislado; proveedor EDR seleccionado después de verificar API y disponibilidad. No confundir IP de alerta con identidad de endpoint. Secretos en almacén del sistema, helper mínimo Polkit, GUI sin root. Las operaciones de laboratorio autorizadas se automatizarán sin solicitudes redundantes; los límites reales del sistema se informarán.
+Initial release candidate: Snort 3.13.2.0, queried at https://www.snort.org/downloads and https://github.com/snort3/snort3/releases/tag/3.13.2.0. Not installed or tested at this milestone. Review dependencies and compatible rules before building. Logger: https://docs.snort.org/start/alert_logging. Qt: https://doc.qt.io/qtforpython-6/PySide6/QtQml/QQmlApplicationEngine.html.
 
-## Secuencia de entregas
+<a id="respuesta-e-investigación"></a>
 
-1. Incrementos de UI demo y accesibilidad, contratos y pruebas (actual).
-2. Snort offline real → JSON → persistencia → consulta → exportación; fixtures capturados del motor real.
-3. Ingesta continua, recuperación y salud de sensor.
-4. PCAP, casos completos, reglas, MITRE y topología observada.
-5. Motor de respuesta, políticas y adaptadores probados.
-6. EDR real sujeto a laboratorio/proveedor.
-7. Paquetes DEB/RPM/PKGBUILD y pruebas por distribución; publicación GitHub con evidencia.
+## Response and investigation
 
-El proyecto completo y los gates de la especificación no están completados por este primer incremento.
+The future core will separate policy, planning, execution, verification and rollback from the UI. Required contracts: ResponseCommand, ActionTarget, Capability, PolicyDecision, ActionPlan, ExecutionResult, VerificationResult, RollbackPlan, AuditEvent and CaseRecord. Not implemented yet.
+
+Each operation will persist identity, actor, scope, justification, idempotence key and evidence references. States: unavailable, planned, awaiting approval, queued, running, verified, failed, partial, unknown, reverted and expired. Closing the UI will not inadvertently cancel a TTL or rollback: persistent jobs in separate service.
+
+Order: PCAP and cases; triage exceptions and draft rules; nftables in isolated laboratory; EDR provider selected after checking API and availability. Do not confuse alert IP with endpoint identity. Secrets in system store, minimal Polkit helper, GUI without root. Authorized laboratory operations will be automated without redundant requests; the actual system limits will be reported.
+
+<a id="secuencia-de-entregas"></a>
+
+## Delivery sequence
+
+1. Incremental demo UI and accessibility work, contracts and tests (current).
+2. Real offline Snort → JSON → persistence → query → export; fixtures captured from the real engine.
+3. Continuous intake, recovery and sensor health.
+4. PCAP, complete cases, rules, MITRE and observed topology.
+5. Tested response engine, policies and adapters.
+6. Actual EDR subject to laboratory/provider.
+7. DEB/RPM/PKGBUILD packages and testing by distribution; GitHub post with evidence.
+
+The entire project and specification gates are not completed by this first increment.
 
 ## Local Linux evidence (1.3.0)
 

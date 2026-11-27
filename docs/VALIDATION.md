@@ -1,133 +1,177 @@
-# Validación 1.3.0 — 2026-11-12
+[![Español](https://img.shields.io/badge/Language-Espa%C3%B1ol-39D3C5?style=for-the-badge)](VALIDATION.es.md)
 
-- **179 pruebas aprobadas** con motor real en Kali, Ubuntu y Parrot; **176 aprobadas / 3 omitidas** en Arch y Fedora por ausencia de Snort. La suite del Kali anfitrión también obtuvo 179 PASS con Snort 3.13.2.0.
-- Actualización nativa desde datos de 1.2.0: identificadores, checkpoints, casos, historial, notas, favoritos y copias/restauración conservados. El estado y configuración del sensor no cambian al actualizar.
-- Interfaz instalada ES/EN: asistente, mapa, cuatro pestañas de eventos locales y cronología de casos. Ventanas de 1080×720 verificadas con sus límites visibles y capturas reales; cero advertencias QML. Kali VM usa Xvfb explícito porque su sesión está en el greeter; Parrot usa KDE/Xwayland y las otras VM sus escritorios Xfce.
-- Ubuntu real: SSH, sudo-rs y auditd generan evidencia; una operación sobre el archivo vigilado produce la correlación SSH→authorized_keys. Fijación de evidencia, retención, backup/restauración y servicio de usuario inicio/reinicio/parada PASS. El historial audit de 946.634 bytes requirió 78,8 s para alcanzar el final en esta prueba; no se sembró un cursor ni se omitieron registros. La vigilancia temporal y el archivo se restauraron.
-- Fedora: journal SSH real y diagnóstico correcto de audit.log sin permisos, sin conceder privilegios. Continuidad de cursor real comprobada en Ubuntu, Fedora y Arch. Un cursor inexistente que journalctl resuelve con salida 0 se detecta y no avanza el checkpoint.
-- 100.000 observaciones sintéticas: cero rechazos, recuperación tras reinicio, eventos tardíos, duplicados y evidencia protegida PASS. Pico RSS del proceso ~46 MiB; no mide captura Snort ni garantiza rendimiento. [Mediciones completas](evidence/1.3.0/host-benchmark.json).
-- Ruff, formato, desktop/AppStream y lintian PASS. Ubuntu/Fedora emiten una advertencia de deprecación de PyGI/GLib en la suite, sin fallo; AppStream conserva un aviso pedante. No se presentan esos avisos como errores de la aplicación.
-- GitHub Actions pasó en Python 3.11–3.14 para el código funcional; [ejecución](https://github.com/Lupo-SysAdmin/JALTRIX/actions/runs/43343261748). La publicación y los cambios finales de documentación conservan la huella del código probado y se comprueban en Actions.
+<a id="validación-130--2026-11-12"></a>
 
-La revisión detectó y corrigió la selección de Breeze impuesta por KDE al crear la aplicación y dos fallos del verificador de capturas: navegación restablecida al cambiar idioma y redimensionado anterior al mapeo de Xwayland. Se repitieron las capturas con navegación y límites reales comprobados; las capturas iniciales no son evidencia del PASS final. El primer ensayo instalado de audit agotó su tiempo antes de procesar el historial; el ensayo corregido espera la recuperación real sin saltar datos.
+# Validation 1.3.0 — 2026-11-12
 
-El emblema interior usa la variante limpia solicitada; el logo completo original permanece para el repositorio. Las fuentes nuevas siguen apagadas inicialmente. El alcance estable y los límites están en [RELEASE.md](RELEASE.md), [matriz](COMPATIBILITY_MATRIX.md) y [guía de fuentes](LOCAL_OBSERVABILITY.md). [Evidencias estructuradas](evidence/1.3.0/validation.json).
+- **179 tests passed** with real engine in Kali, Ubuntu and Parrot; **176 PASS / 3 SKIP** in Arch and Fedora due to the absence of Snort. The host Kali suite also got 179 PASS with Snort 3.13.2.0.
+- Native update from 1.2.0 data: identifiers, checkpoints, cases, history, notes, favorites and copies/restore preserved. Sensor status and configuration do not change when updating.
+- ES/EN installed interface: wizard, map, four local event tabs and case chronology. 1080x720 windows verified with their visible limits and real screenshots; zero QML warnings. Kali VM uses explicit Xvfb because its session is in the greeter; Parrot uses KDE/Xwayland and the other VMs use Xfce desktops.
+- Real Ubuntu: SSH, sudo-rs and auditd generate evidence; an operation on the watched file produces the SSH→authorized_keys mapping. Evidence fixation, retention, backup/restore and user service start/restart/stop PASS. The audit history of 946,634 bytes required 78.8 s to reach the end in this test; no cursor was seeded and no records were skipped. The temporary audit watch and the file were restored.
+- Fedora: real SSH journal and correct audit.log diagnosis without permissions, without granting privileges. Real cursor continuity checked in Ubuntu, Fedora and Arch. A non-existent cursor that journalctl resolves with output 0 is detected and the checkpoint is not advanced.
+- 100,000 synthetic observations: zero rejections, restart recovery, late events, duplicates and PASS protected evidence. Process RSS peak ~46 MiB; It does not measure Snort capture or guarantee performance. [Complete measurements](evidence/1.3.0/host-benchmark.json).
+- Ruff, format, desktop/AppStream and lintian PASS. Ubuntu/Fedora issue a PyGI/GLib deprecation warning in the suite, without failure; AppStream retains a pedantic disclaimer. These warnings are not presented as application errors.
+- GitHub Actions passed in Python 3.11–3.14 for working code; [execution](https://github.com/Lupo-SysAdmin/JALTRIX/actions/runs/43343261748). The release and final documentation changes retain the footprint of the tested code and are checked in Actions.
 
-## Evidencia histórica (no representa pruebas nuevas de 1.3)
+The revision detected and fixed the Breeze selection imposed by KDE when creating the application and two screenshot checker bugs: navigation reset when changing language and resizing before Xwayland mapping. The captures were repeated with navigation and real limits verified; the initial captures are not evidence of the final PASS. The first installed audit test timed out before processing the history; the corrected test waits for actual recovery without skipping data.
 
-# Validación 1.2.0 — 2026-11-09
+The interior emblem uses the requested clean variant; the original full logo remains for the repository. New sources remain initially turned off. The stable scope and limits are in [RELEASE.md](RELEASE.md), [compatibility matrix](COMPATIBILITY_MATRIX.md), and [source guide](LOCAL_OBSERVABILITY.md). [Structured evidence](evidence/1.3.0/validation.json).
 
-## Cierre de publicación: instalaciones nuevas y encendido posterior
+<a id="evidencia-histórica-no-representa-pruebas-nuevas-de-13"></a>
 
-- Kali 2026.3 (VM del propietario, Snort 3.12.2.0 / DAQ 3.0.24) y Parrot Security 7.4 (VM del propietario, Snort 3.1.82.0 / DAQ 3.0.22): instalación del DEB, motor separado, alta del sensor y autorizaciones nativas Polkit completadas por el operador: PASS.
-- Sensor en `lo`, HOME_NET `127.0.0.0/8`, regla UDP benigna: cuatro alertas reales por VM durante el tutorial. Cierre con Ctrl+Q, recolección independiente y reapertura LIVE: PASS. Después se instaló el DEB con los enlaces finales y se ejecutó la suite completa: **61 PASS en cada VM**, con su motor real. Son resultados adicionales; no se reescriben los contadores de las otras VM de la matriz original.
-- Tras apagar y volver a encender ambas VM, `jaltrix-sensor.service` estaba activo/habilitado y el recolector de usuario activo/habilitado al iniciar sesión. Un nuevo envío local produjo dos alertas adicionales: seis eventos en cada base, `PRAGMA quick_check=ok`. No fue necesario iniciar manualmente los servicios: PASS.
-- En Parrot se seleccionó `/usr/sbin/snort` desde el asistente. El servicio `snort.service` que acababa de habilitar el paquete de la distro se deshabilitó para usar únicamente el sensor de JALTRIX. Esto no es una instrucción para detener sensores preexistentes en uso.
-- [Evidencia resumida sin datos privados](evidence/1.2.0/commissioning.json) y [tutoriales editados](TUTORIALS.md). El encendido posterior se verificó aparte y no forma parte de la grabación original.
+## Historical evidence (does not represent new evidence from 1.3)
 
-- Paquete final DEB: instalación/actualización en ambas VM conservó el sensor activo y el arranque habilitado. Lintian ejecutado en Parrot: sin errores ni avisos. Desktop/AppStream y revisión de formato: PASS.
-- GitHub Actions valida Python 3.11–3.14. La primera ejecución detectó la ausencia de `libEGL.so.1` en el runner; el workflow instala las bibliotecas Qt necesarias. Consulta el resultado del commit publicado en [Actions](https://github.com/Lupo-SysAdmin/JALTRIX/actions). Las pruebas de Snort se omiten explícitamente en ese runner sin motor; la integración real se comprueba por separado.
+<a id="validación-120--2026-11-09"></a>
 
-## Matriz automática anterior al cierre
+# Validation 1.2.0 — 2026-11-09
 
-- Kali y Ubuntu: 61 pruebas aprobadas. Arch/Fedora/Parrot: 58 aprobadas, 3 omitidas por ausencia del motor real.
-- Primer inicio sin demo implícita, motor ausente/3/2/inválido, persistencia LIVE, recuperación ante archivo perdido, ES/EN y geometría 1080×720.
-- GUI instalada, mapa y asistente en ES/EN en los cuatro escritorios de VM.
-- Ubuntu, creación real: reglas inválidas rechazadas antes de escribir perfil, autorización de helper probado en contexto root del laboratorio, no sobrescritura, servicio detenido y arranque deshabilitado, posterior inicio y alerta UDP de loopback legible por el operador. El diálogo Polkit del alta no fue automatizado; se reutiliza el canal de autorización existente.
-- La cuenta heredada del laboratorio conservaba /home/snort-soc; se admite esa migración. Ubuntu permite al grupo syslog escribir /var/log; las modificaciones privilegiadas al nuevo registro se realizan mediante descriptores sin seguir enlaces. El fixture de laboratorio deshabilita y restaura su arranque previo para simular una instalación nueva.
-- Los ensayos de carga/rotación y otras integraciones de 1.1.0 son evidencia histórica, no ensayos nuevos de esta versión. No hay publicación ni ejecución de GitHub Actions.
+<a id="cierre-de-publicación-instalaciones-nuevas-y-encendido-posterior"></a>
 
-# Validación JALTRIX 1.1.0 — 2026-11-09
+## Release completion: new installations and subsequent power-on
 
-- **55 PASS** en Kali y Ubuntu; **52 PASS / 3 SKIP** en Arch, Fedora y Parrot (motor Snort ausente en esas tres VMs).
-- Mapa sobre toda la consulta (prueba de 1308 eventos, fuera de la primera página), países y marcadores, paginación, aislamiento de modos/fuentes, coincidencia de red más específica IPv4/IPv6 e IP privadas/desconocidas sin ubicación: PASS.
-- Interacción GUI mediante clics en país/marcador/alerta, inspector, pestañas, CSV privado persistente, ES/EN, 1080×720 y ausencia de errores QML: PASS. GUI instalada y mapa abiertos en los escritorios reales de las cuatro VMs.
-- Actualización nativa 1.0.1 → 1.1.0 con fixtures nuevas, dentro del mismo arranque: PASS en cuatro VMs; conserva identidades/checkpoints/casos/notas. Un verificador histórico del renombrado encontró dos generaciones en su antigua fixture Fedora; se conservó esa evidencia y se preparó una comparación antes/después específica de esta actualización. No se presenta como ensayo de continuidad ante cambios de dispositivo/inodo.
-- En Parrot, el primer intento gráfico no encontró la autorización X11 de KDE tras reiniciar el laboratorio. Se corrigió la detección de la sesión gráfica en el verificador y se repitieron suite y GUI satisfactoriamente; no fue una omisión de la prueba gráfica.
-- Ensayo de mapa con **100.000 alertas sintéticas**: resumen completo 0,296 s y última página de país 0,131 s en este equipo. El RSS del informe corresponde al proceso completo que también creó/ingirió el dataset, no al mapa aislado. No constituye una garantía de rendimiento.
-- Recolector: **600.000 alertas sintéticas**, 10.000/s durante 60 s, cinco rotaciones y reinicio; sin pérdidas/duplicados, SQLite OK. No mide capacidad de captura de Snort.
-- Evidencias: [resumen](evidence/1.1.0/validation.json), [mapa](evidence/1.1.0/geomap-benchmark.json), [recolector](evidence/1.1.0/soak.json) e informes de VM/actualización en ese directorio.
+- Kali 2026.3 (Owner VM, Snort 3.12.2.0 / DAQ 3.0.24) and Parrot Security 7.4 (Owner VM, Snort 3.1.82.0 / DAQ 3.0.22): DEB installation, separate engine, sensor registration and native Polkit authorizations completed by operator: PASS.
+- Sensor on `lo`, HOME_NET `127.0.0.0/8`, benign UDP rule: four real alerts per VM during the tutorial. Close with Ctrl+Q, independent collection and reopen LIVE: PASS. Then the DEB was installed with the final links and the complete suite was executed: **61 PASS in each VM**, with its real engine. They are additional results; the counters of the other VMs in the original matrix are not rewritten.
+- After power cycling both VMs, `jaltrix-sensor.service` was active/enabled and user collector active/enabled at login. A new local dispatch produced two additional alerts: six events at each database, `PRAGMA quick_check=ok`. It was not necessary to manually start services: PASS.
+- In Parrot `/usr/sbin/snort` was selected from the wizard. The `snort.service` service that had just enabled the distro package was disabled to only use the JALTRIX sensor. This is not an instruction to stop pre-existing sensors in use.
+- [Summary evidence without private data](evidence/1.2.0/commissioning.json) and [edited tutorials](TUTORIALS.md). The subsequent power-on was verified separately and is not part of the original recording.
 
-Las integraciones privilegiadas y el ciclo de paquetes previos se documentan debajo, con sus versiones originales. El mapa es offline, requiere GeoIP local para IP reales y separa la demo. GitHub Actions remoto sigue NOT RUN. EDR permanece deshabilitado sin proveedor.
+- Final DEB package: installation/upgrade on both VMs kept the sensor active and boot enabled. Lintian run on Parrot: no errors or warnings. Desktop/AppStream and format review: PASS.
+- GitHub Actions validates Python 3.11–3.14. The first run detected the absence of `libEGL.so.1` in the runner; The workflow installs the necessary Qt libraries. Check the result of the commit published in [Actions](https://github.com/Lupo-SysAdmin/JALTRIX/actions). Snort tests are explicitly omitted in that runner without Snort; the actual integration is checked separately.
 
-## Evidencia histórica
+<a id="matriz-automática-anterior-al-cierre"></a>
 
-# Validación JALTRIX 1.0.1 — 2026-11-09
+## Pre-close automatic matrix
 
-## Cambio de nombre y cierre nativo
+- Kali and Ubuntu: 61 tests passed. Arch/Fedora/Parrot: 58 PASS, 3 SKIP due to absence of the real engine.
+- First start without implicit demo, engine absent/3/2/invalid, LIVE persistence, recovery after lost file, ES/EN and 1080×720 geometry.
+- Installed GUI, map and wizard in ES/EN on all four VM desktops.
+- Ubuntu, actual creation: invalid rules rejected before writing profile, helper authorization tested in lab root context, no overwrite, service stopped and boot disabled, subsequent startup and UDP loopback alert readable by the operator. The Polkit registration dialog was not automated; the existing authorization channel is reused.
+- The legacy lab account kept /home/snort-soc; that migration is supported. Ubuntu allows the syslog group to write /var/log; privileged modifications to the new record are made using descriptors without following links. The laboratory fixture disables and restores its previous startup to simulate a new installation.
+- Load/rotation tests and other integrations from 1.1.0 are historical evidence, not new tests for this version. There is no publishing or running of GitHub Actions.
 
-- Suite: **51 PASS** en Kali/Ubuntu; **48 PASS / 3 SKIP** en Arch/Fedora/Parrot por ausencia de Snort en esas tres VMs. Incluye la migración y Ctrl+Q con foco en un campo de texto.
-- Sustitución real del paquete 1.0.0 por `jaltrix`: comprobada en Kali y las cuatro VMs. Comando y menú antiguos retirados; datos, eventos, checkpoints, casos, notas y favoritos conservados.
-- Sensor migrado con reglas idénticas: en Kali permaneció detenido y deshabilitado; en Ubuntu permaneció activo y habilitado. Cuenta/servicio/directorios usan JALTRIX; enlaces de compatibilidad preservan rutas antiguas.
-- Helper instalado en Ubuntu: validación real de reglas, rollback, rechazo de reglas inválidas, HOME_NET y firewall en namespaces aislados PASS. La prueba detectó una referencia de tabla incorrecta durante el cambio de nombre; se corrigió y se repitió completa satisfactoriamente. No se alteró el firewall host del propietario.
-- Backup/restauración y eliminación/reinstalación del nuevo paquete: PASS en las cuatro VMs, conservando datos y restableciendo el recolector si estaba activo.
-- Escritorio real instalado e icono de ventana: verificación en la matriz; SVG originales conservados byte por byte. Ctrl+Q utiliza `Shortcut` de Qt con Ctrl+Q explícito en todas las distribuciones y la misma ruta de cierre de la ventana.
-- Ensayo nuevo del recolector: **600.000 eventos a 10.000/s durante 60 s**, 5 rotaciones y reinicio; 600.000 almacenados/únicos, cero rechazados. Duración real 62,25 s; consultas hasta 0,030 s; SQLite OK. No mide capacidad de captura Snort.
-- Referencias de prueba actuales: `docs/evidence/1.0.1/validation.json`, informes de las cuatro VMs y soak. Las evidencias 1.0.0 siguientes son históricas, no se atribuyen de nuevo a 1.0.1.
+<a id="validación-jaltrix-110--2026-11-09"></a>
 
-GitHub Actions remoto sigue **NOT RUN**. EDR sigue **NO CONFIGURADO** y deshabilitado. No se afirma certificación legal, soporte universal ni detección completa de amenazas. Ver [migración](MIGRATION.md) y [matriz](COMPATIBILITY_MATRIX.md).
+# JALTRIX 1.1.0 Validation — 2026-11-09
 
-## Evidencia histórica de 1.0.0
+- **55 PASS** on Kali and Ubuntu; **52 PASS / 3 SKIP** in Arch, Fedora and Parrot (Snort engine absent in those three VMs).
+- Map over entire query (1308 events test, off first page), countries and markers, pagination, mode/source isolation, more specific IPv4/IPv6 network matching and private/unknown IPs without location: PASS.
+- GUI interaction through clicks on country/marker/alert, inspector, tabs, persistent private CSV, ES/EN, 1080x720 and no QML errors: PASS. Installed GUI and open map on the real desktops of the four VMs.
+- Native update 1.0.1 → 1.1.0 with new fixtures, within the same boot: PASS in four VMs; preserves identities/checkpoints/cases/notes. A historical rename checker found two generations in its old Fedora fixture; that evidence was retained and a before/after comparison was prepared specific to this update. It is not presented as a continuity test in case of device/inode changes.
+- On Parrot, the first graphical attempt did not find the KDE X11 authorization after restarting the lab. Fixed graphical session detection in verifier and successfully replayed suite and GUI; It was not an omission from the graphic test.
+- Map test with **100,000 synthetic alerts**: full summary 0.296 s and last country page 0.131 s on this device. The RSS in the report corresponds to the entire process that also created/ingested the dataset, not the isolated map. It is not a guarantee of performance.
+- Collector: **600,000 synthetic alerts**, 10,000/s for 60 s, five rotations and restart; no losses/duplicates, SQLite OK. It does not measure Snort capture capacity.
+- Evidence: [summary](evidence/1.1.0/validation.json), [map](evidence/1.1.0/geomap-benchmark.json), [collector](evidence/1.1.0/soak.json) and VM/update reports in that directory.
 
-# Validación estable 1.0.0 — 2026-11-09
+Privileged integrations and the prepackage cycle are documented below, with their original versions. The map is offline, requires local GeoIP for real IP and separates the demo. Remote GitHub Actions still NOT RUN. EDR remains disabled without provider.
 
-## Resultado actual
+<a id="evidencia-histórica"></a>
 
-- **45 PASS** en Kali y Ubuntu, con Snort real: `artifacts/tests-v100.log`, `ubuntu-vm-tests-v100.log`.
-- **42 PASS / 3 SKIP** en Arch, Fedora y Parrot; tres pruebas de motor omitidas por no estar instalado. GUI instalada sobre escritorio real: PASS en las cinco plataformas.
-- Actualización real de paquetes desde 0.4: conserva alertas, checkpoint, casos, notas y favoritos; comprobada en las cuatro VMs mediante `test_upgrade_vm.py`.
-- Backup de SQLite abierto con WAL, restauración, hashes, rechazo de sobrescritura/path traversal y dos escritores concurrentes: PASS. Recuperación del recolector tras cambiar temporalmente a una fuente inexistente: PASS.
-- SVG originales intactos, iconos SVG/PNG empaquetados, logo completo en UI, icono de ventana EWMH real: PASS. Se añadió dependencia SVG explícita en Arch, Debian y RPM; la fuente usa PNG si el runtime no tiene decodificador SVG.
-- Ruff (F/E9) y formato: PASS. Desktop/AppStream: PASS. Lintian: **0 errores**, aviso `initial-upload-closes-no-bugs` esperado porque este paquete independiente no cierra un ITP del archivo Debian.
-- Reglas/configuración/rollback y firewall aislado con helper instalado: PASS en Kali y Ubuntu. Firewall en ámbito host dentro de Ubuntu VM: bloqueo real, TTL y revocación PASS. En Kali no se habilitó firewall host.
-- Fuentes y DEB: dos construcciones consecutivas byte a byte idénticas con SOURCE_DATE_EPOCH. Hashes finales e inventario se entregan junto a los instaladores.
+## Historical evidence
 
-## Ensayos del recolector
+<a id="validación-jaltrix-101--2026-11-09"></a>
 
-| Ensayo | Eventos | Duración programada / real | Rotaciones | Reinicio | Pérdidas / duplicados |
+# JALTRIX 1.0.1 Validation — 2026-11-09
+
+<a id="cambio-de-nombre-y-cierre-nativo"></a>
+
+## Renaming and native closure
+
+- Suite: **51 PASS** on Kali/Ubuntu; **48 PASS / 3 SKIP** in Arch/Fedora/Parrot due to the absence of Snort in those three VMs. Includes migration and Ctrl+Q with focus on a text field.
+- Actual replacement of package 1.0.0 with `jaltrix`: tested in Kali and all four VMs. Retired old command and menu; data, events, checkpoints, cases, notes and favorites preserved.
+- Migrated sensor with identical rules: on Kali it remained stopped and disabled; on Ubuntu it remained active and enabled. Account/service/directories use JALTRIX; compatibility links preserve old routes.
+- Helper installed in Ubuntu: real validation of rules, rollback, rejection of invalid rules, HOME_NET and firewall in PASS isolated namespaces. The test detected an incorrect table reference during the name change; was corrected and completely repeated satisfactorily. The owner's host firewall was not altered.
+- Backup/restore and remove/reinstall the new package: PASS on all four VMs, preserving data and resetting the collector if it was active.
+- Installed real desktop and window icon: check in the matrix; Original SVG preserved byte by byte. Ctrl+Q uses Qt's `Shortcut` with explicit Ctrl+Q in all layouts and the same window closing path.
+- New collector test: **600,000 events at 10,000/s for 60 s**, 5 rotations and restart; 600,000 stored/unique, zero rejected. Actual duration 62.25 s; queries up to 0.030 s; SQLite OK. It does not measure Snort capture capacity.
+- Current test references: `docs/evidence/1.0.1/validation.json`, reports of the four VMs and soak. The 1.0.0 evidence below is historical, not attributed back to 1.0.1.
+
+Remote GitHub Actions still **NOT RUN**. EDR remains **NOT CONFIGURED** and disabled. No legal certification, universal support, or complete threat detection is claimed. See [migration](MIGRATION.md) and [compatibility matrix](COMPATIBILITY_MATRIX.md).
+
+<a id="evidencia-histórica-de-100"></a>
+
+## Historical evidence of 1.0.0
+
+<a id="validación-estable-100--2026-11-09"></a>
+
+# Stable validation 1.0.0 — 2026-11-09
+
+<a id="resultado-actual"></a>
+
+## Current result
+
+- **45 PASS** on Kali and Ubuntu, with real Snort: `artifacts/tests-v100.log`, `ubuntu-vm-tests-v100.log`.
+- **42 PASS / 3 SKIP** on Arch, Fedora and Parrot; three engine tests skipped due to not being installed. GUI installed on real desktop: PASS on all five platforms.
+- Real update of packages since 0.4: preserves alerts, checkpoint, cases, notes and favorites; checked on all four VMs using `test_upgrade_vm.py`.
+- Open SQLite backup with WAL, restore, hashes, overwrite rejection/path traversal and two concurrent writers: PASS. Recovery of the collector after temporarily switching to a non-existent source: PASS.
+- Original SVGs intact, SVG/PNG icons packaged, full logo in UI, real EWMH window icon: PASS. Added explicit SVG dependency in Arch, Debian and RPM; the source uses PNG if the runtime does not have an SVG decoder.
+- Ruff (F/E9) and format: PASS. Desktop/AppStream: PASS. Lintian: **0 errors**, warning `initial-upload-closes-no-bugs` expected because this standalone package does not close an ITP of the Debian archive.
+- Rules/configuration/rollback and isolated firewall with helper installed: PASS in Kali and Ubuntu. Host-scope firewall within Ubuntu VM: real block, TTL and PASS revocation. In Kali no host firewall was enabled.
+- SOURCES and DEB: two consecutive identical byte-by-byte builds with SOURCE_DATE_EPOCH. Final hashes and inventory are delivered to the installers.
+
+<a id="ensayos-del-recolector"></a>
+
+## Collector Trials
+
+| Test | Events | Scheduled/actual duration | Rotations | Restart | Losses / duplicates |
 |---|---:|---:|---:|---|---|
-| 1.000 eventos/s, antes de optimizar índices SID | 600.000 | 600 s / 603,64 s | 59 | Sí | 0 / 0 |
-| 10.000 eventos/s, con índices SID | 600.000 | 60 s / 62,27 s | 5 | Sí | 0 / 0 |
+| 1,000 events/s, before optimizing SID indices | 600,000 | 600s / 603.64s | 59 | Yes | 0 / 0 |
+| 10,000 events/s, with SID indices | 600,000 | 60s / 62.27s | 5 | Yes | 0 / 0 |
 
-SQLite quick_check: OK en ambos. El ensayo inicial detectó consultas SID de hasta 10,182 s; índices dedicados redujeron el máximo observado a 0,035 s en el segundo ensayo. Las cargas y duraciones son distintas: no se presenta como comparación controlada general ni garantía de latencia para filtros arbitrarios. RSS máximo muestreado del recolector aproximadamente 26 MiB; no incluye GUI ni Snort.
+SQLite quick_check: OK on both. The initial test detected SID queries of up to 10.182 s; dedicated indices reduced the maximum observed to 0.035 s in the second trial. The loads and durations are different: it is not presented as a general controlled comparison or latency guarantee for arbitrary filters. Maximum RSS sampled from collector approximately 26 MiB; does not include GUI or Snort.
 
-Evidencia: `artifacts/soak-v100.json` y `soak-fast-v100.json`. Son eventos sintéticos escritos en archivos, recolector real, rotación/reinicio y lectores SQL concurrentes; **no son una medición de capacidad de captura de paquetes ni un ensayo de operación durante días**.
+Evidence: `artifacts/soak-v100.json` and `soak-fast-v100.json`. They are synthetic events written to files, real collector, rotation/restart and concurrent SQL readers; **they are not a measurement of packet capture capacity nor a test of operation for days**.
 
-## Alcance y publicación
+<a id="alcance-y-publicación"></a>
 
-La versión estable corresponde a consola local, motor separado y respuesta local autorizada. EDR real: NO CONFIGURADO por decisión del propietario. No se certifican arm64, despliegues empresariales multiusuario ni versiones de distribuciones distintas a la matriz. Snort 3.13.2.0 sigue siendo la versión de código fuente indicada en la [página oficial de descargas](https://www.snort.org/downloads), consultada el 9 de noviembre de 2026; el build de laboratorio contiene los dos parches documentados.
+## Scope and publication
 
-GitHub Actions está preparado pero **NOT RUN remoto**, porque el repositorio no se publica en esta tarea. Ejecutarlo y comprobarlo al publicar; no mostrar un badge de éxito inventado. Documentación de publicación: RELEASE.md.
+The stable version corresponds to a local console, separate engine and authorized local response. Actual EDR: NOT CONFIGURED by owner's decision. Arm64, multi-user enterprise deployments, or distribution versions outside the matrix are not certified. Snort 3.13.2.0 remains the source code version listed on [official download page](https://www.snort.org/downloads), accessed November 9, 2026; The lab build contains the two documented patches.
 
-## Evidencia histórica 0.4
+GitHub Actions is ready but **NOT RUN remote**, because the repository is not published to this task. Run it and check it when publishing; Don't show a made-up badge of success. Release documentation: RELEASE.md.
 
-# Validación 0.4.0 — 2026-11-09
+<a id="evidencia-histórica-04"></a>
 
-## Suite local
+## Historical evidence 0.4
 
-`QT_QPA_PLATFORM=offscreen QT_QUICK_BACKEND=software python3 -m pytest -q -ra`: **41 PASS**, incluidos tres tests con Snort real (validación y replay de PCAP/PCAPNG). Evidencia: `artifacts/tests-v040.log`. Snort 3.13.2.0 con dos parches locales de construcción; no se presenta como binario oficial redistribuido.
+<a id="validación-040--2026-11-09"></a>
 
-Cobertura: normalización, fechas desconocidas, entradas inválidas/cuarentena, checkpoints/rotación/truncado/reinicio, recuperación de descriptor rotado, fragmento incompleto, SQL/CIDR/SID/paginación, exportación completa de 1200 alertas y CSV seguro, retención con preservación de casos, PCAPNG/conversión/bytes, triage concurrente, mapeos versionados, GeoIP local, telemetría, contratos EDR, propuestas/auditoría y denegación de acciones no autorizadas. GUI: panel de servicio desplazable en ventanas pequeñas, navegación de todas las páginas, ES/EN, selección, casos, 100.000 filas virtualizadas, servicio sin parpadeo por consultas de estado y warnings QML.
+# Validation 0.4.0 — 2026-11-09
 
-## Integraciones reales
+<a id="suite-local"></a>
 
-- `artifacts/advanced-admin-v040.log`: Kali, helper instalado, autorización nativa, despliegue y rollback de reglas, rechazo de regla inválida conservando perfil, configuración HOME_NET y restauración. Firewall en namespace propio: tráfico real bloqueado/restaurado, TTL y tabla ajena preservada. Firewall host no modificado.
-- `artifacts/ubuntu-host-firewall-v040.json`: Ubuntu KVM desechable, respuesta en ámbito host, bloqueo real, TTL, protección de IP propia/loopback, rechazo fuera de política y revocación después de deshabilitar política. Red/tabla/política de prueba eliminadas al terminar.
-- `artifacts/collector-systemd-v040.json`: recolector systemd de usuario sin GUI, ingesta y reinicio sin duplicar datos.
-- `artifacts/ubuntu-reboot-before.txt` / `ubuntu-reboot-after.txt`: reboot de VM, sensor y recolector activos después del arranque. Kali no se reinició.
-- `artifacts/ubuntu-live-sensor-v040.json`: alerta benigna realmente capturada; `ubuntu-daq-shutdown-v040.log`: cambio afpacket y parada/reinicio comprobados.
-- `artifacts/*-package-lifecycle-v040.json`: remove/purge según gestor, launcher/menú retirados, datos preservados, reinstalación y restauración del recolector cuando estaba activo.
+## Local suite
 
-## Rendimiento
+`QT_QPA_PLATFORM=offscreen QT_QUICK_BACKEND=software python3 -m pytest -q -ra`: **41 PASS**, including three tests with real Snort (PCAP/PCAPNG validation and replay). Evidence: `artifacts/tests-v040.log`. Snort 3.13.2.0 with two local build patches; It is not presented as an official redistributed binary.
 
-`artifacts/benchmark-v040.json`: corridas sintéticas de **5 segundos** a 1.000 y 10.000 eventos/s; 5.000 y 50.000 registros, respectivamente, cero rechazados/perdidos en ese ensayo, 4,912 y 4,948 segundos medidos. No incluyen GUI ni captura de paquetes y **no son una prueba de estabilidad prolongada o de rendimiento de Snort**. RSS informado por el proceso de prueba no es una medición aislada del consumo de la GUI.
+Coverage: normalization, unknown dates, invalid entries/quarantine, checkpoints/rotation/truncating/restart, rotated descriptor recovery, incomplete fragment, SQL/CIDR/SID/pagination, full export of 1200 alerts and secure CSV, case-preserving retention, PCAPNG/conversion/bytes, concurrent triage, versioned mappings, local GeoIP, telemetry, EDR contracts, proposals/audit and denial of unauthorized actions. GUI: scrollable service panel in small windows, navigation of all pages, ES/EN, selection, cases, 100,000 virtualized rows, service status queries without flicker or QML warnings.
 
-## Distribuciones y empaquetado
+<a id="integraciones-reales"></a>
 
-Ver [matriz](COMPATIBILITY_MATRIX.md) para escritorio real, motor disponible y SKIP. Pruebas de fuente offscreen se complementan con ejecutable instalado sobre sesión gráfica real. Los screenshots son de la aplicación ejecutada, no mockups generados.
+## Real integrations
 
-AppStream `validate --no-net`: PASS (un aviso pedante); desktop-file-validate: PASS. DEB, RPM y Arch construidos e instalados. `lintian` no estaba instalado: NOT RUN; no sustituir por PASS. CI de GitHub definido, todavía NOT RUN. El intento de repetir contenedores 0.4.0 no accedió al socket Docker; no se considera un éxito y se reemplazó por la matriz KVM.
+- `artifacts/advanced-admin-v040.log`: Kali, helper installed, native authorization, deployment and rollback of rules, rejection of invalid rule preserving profile, HOME_NET configuration and restoration. Firewall in own namespace: real traffic blocked/restored, TTL and foreign table preserved. Unmodified host firewall.
+- `artifacts/ubuntu-host-firewall-v040.json`: Disposable Ubuntu KVM, host-scope response, real block, TTL, self-IP protection/loopback, out-of-policy rejection and revocation after disabling policy. Test network/table/policy deleted upon completion.
+- `artifacts/collector-systemd-v040.json`: User systemd collector without GUI, ingest and restart without duplicating data.
+- `artifacts/ubuntu-reboot-before.txt` / `ubuntu-reboot-after.txt`: VM reboot, active sensor and collector after boot. Kali did not reboot.
+- `artifacts/ubuntu-live-sensor-v040.json`: Benign alert actually caught; `ubuntu-daq-shutdown-v040.log`: Checked afpacket switch and stop/restart.
+- `artifacts/*-package-lifecycle-v040.json`: remove/purge depending on manager, launcher/menu removed, data preserved, reinstallation and restoration of the collector when it was active.
 
-## Límites del resultado
+<a id="rendimiento"></a>
 
-PASS acredita los casos ejecutados, no certificación de seguridad. EDR real: NOT CONFIGURED, explícitamente deshabilitado. Motor no instalado en VMs Parrot/Fedora/Arch: tres tests de motor SKIP, aunque la GUI y la suite restante pasan. Sin ensayo arm64, captura de una LAN de producción, RBAC multiusuario, auditoría externa ni soak prolongado. Mantener límites visibles al publicar una release.
+## Performance
+
+`artifacts/benchmark-v040.json`: **5 second** synthetic runs at 1,000 and 10,000 events/s; 5,000 and 50,000 records, respectively, zero rejected/lost in that trial, 4.912 and 4.948 seconds measured. They do not include GUI or packet capture and are **not a long-term stability or performance test of Snort**. RSS reported by the testing process is not an isolated measurement of GUI consumption.
+
+<a id="distribuciones-y-empaquetado"></a>
+
+## Distributions and packaging
+
+See [matrix](COMPATIBILITY_MATRIX.md) for actual desktop, available engine and SKIP. Offscreen source tests are complemented with an executable installed on a real graphical session. The screenshots are of the executed application, not generated mockups.
+
+AppStream `validate --no-net`: PASS (a pedantic notice); desktop-file-validate: PASS. Built and installed DEB, RPM and Arch. `lintian` was not installed: NOT RUN; do not replace with PASS. GitHub CI defined, still NOT RUN. Attempting to reroll containers 0.4.0 did not access the Docker socket; It is not considered a success and was replaced by the KVM matrix.
+
+<a id="límites-del-resultado"></a>
+
+## Result limits
+
+PASS accredits executed cases, not security certification. Actual EDR: NOT CONFIGURED, explicitly disabled. Engine not installed on Parrot/Fedora/Arch VMs: three SKIP engine tests, although the GUI and the remaining suite pass. No arm64 testing, production LAN capture, multi-user RBAC, external auditing, or long soak. Maintain visible limits when publishing a release.

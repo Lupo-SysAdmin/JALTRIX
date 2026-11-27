@@ -1,18 +1,22 @@
-# Motor local de laboratorio
+[![Español](https://img.shields.io/badge/Language-Espa%C3%B1ol-39D3C5?style=for-the-badge)](SNORT_SETUP.es.md)
 
-Versión objetivo consultada: Snort 3.13.2.0, release oficial https://github.com/snort3/snort3/releases/tag/3.13.2.0. LibDAQ 3.0.29.
+<a id="motor-local-de-laboratorio"></a>
 
-Se compilaron las fuentes oficiales en `.runtime/`, ignorado por Git. La interfaz no incluye ni redistribuye el binario del motor. El build resultante está identificado como **3.13.2.0 + parches locales**:
+# Local laboratory engine
 
-1. `packaging/patches/snort-3.13.2.0-appid-linkage.patch`: elimina `inline` de una definición externa usada desde otras unidades de compilación. El build sin parche falla al enlazar `appid_log`.
-2. `packaging/patches/snort-3.13.2.0-isolated-rpath.patch`: respeta RPATH para cargar LibDAQ desde el prefijo privado. Sin ello se cargaba el DAQ 3.0.24 del host. Build final confirmado con DAQ 3.0.29.0.
+Target version consulted: Snort 3.13.2.0, official release https://github.com/snort3/snort3/releases/tag/3.13.2.0. LibDAQ 3.0.29.
 
-Dependencias instaladas con autenticación del propietario: libpcap-dev, libdumbnet-dev, libluajit-5.1-dev, libhwloc-dev, flex, bison, libtool, autoconf, automake. APT actualizó libpcap a 1.11.0 e instaló sus dependencias; no se instaló ni activó el servicio Snort del sistema. El host ya tenía CMake/Ninja, compilador y otras bibliotecas requeridas.
+Official sources were compiled at `.runtime/`, ignored by Git. The interface does not include or redistribute the engine binary. The resulting build is identified as **3.13.2.0 + local patches**:
 
-Reproducir: `tools/build_engine.sh`. Script con versiones y hashes fijados de los archivos descargados, y parches versionados en el repositorio. Requiere las dependencias de desarrollo. No pide root ni modifica `/etc/snort`. Logs de esta ejecución en `.runtime/*build*.log`.
+1. `packaging/patches/snort-3.13.2.0-appid-linkage.patch`: Removes `inline` from an external definition used from other build units. Unpatched build fails when linking `appid_log`.
+2. `packaging/patches/snort-3.13.2.0-isolated-rpath.patch`: Honor RPATH to load LibDAQ from private prefix. Without this, the host's DAQ 3.0.24 was loaded. Final build confirmed with DAQ 3.0.29.0.
 
-Este build tiene Hyperscan, LibML, Brotli y Libunwind deshabilitados por ausencia de esas dependencias opcionales. No se anuncia soporte de sus funcionalidades. Las reglas de laboratorio sólo detectan un marcador benigno UDP; no equivalen a un ruleset de protección.
+Dependencies installed with owner authentication: libpcap-dev, libdumbnet-dev, libluajit-5.1-dev, libhwloc-dev, flex, bison, libtool, autoconf, automake. APT updated libpcap to 1.11.0 and installed its dependencies; The system Snort service was not installed or activated. The host already had CMake/Ninja, compiler and other required libraries.
 
-`engine.replay` valida primero `-T`, copia PCAP/reglas a un directorio de ejecución, genera un perfil Lua mínimo propio y ejecuta `-r` como usuario normal. Conserva SHA-256 de evidencia/reglas, salida y metadatos. Se desactiva checksum con `-k none` para replay y se registra este ajuste. Nunca usa shell para argumentos de archivos. PCAP máximo 1 GiB, reglas de replay máximo 8 MiB, timeout 90 s. PCAPNG se rechaza con explicación.
+Reproduce the build: `tools/build_engine.sh`. Script with fixed versions and hashes of downloaded files, and versioned patches in the repository. Requires development dependencies. It does not ask for root or modify `/etc/snort`. Logs of this execution in `.runtime/*build*.log`.
 
-`seconds` del JSON permite convertir a UTC. Un `timestamp` sin año/zona se conserva sin inventar fecha. Prioridad 1 → Alta, 2 → Media, 3 → Baja; el resto → Sin información. No se deriva criticidad automáticamente. La acción `allow` o `would_drop` nunca se presenta como bloqueo.
+This build has Hyperscan, LibML, Brotli and Libunwind disabled due to the absence of those optional dependencies. No support for its features is announced. Laboratory rules only detect a benign UDP marker; They are not equivalent to a protection ruleset.
+
+`engine.replay` first validates `-T`, copies PCAP/rules to a runtime directory, generates its own minimal Lua profile, and runs `-r` as a normal user. Preserves SHA-256 evidence/rules, output, and metadata. Checksum is disabled with `-k none` for replay and this setting is recorded. It never uses shell for file arguments. Maximum PCAP 1 GiB, maximum replay rules 8 MiB, timeout 90 s. PCAPNG is rejected with explanation.
+
+`seconds` of the JSON allows converting to UTC. A `timestamp` without year/zone is preserved without creating a date. Priority 1 → High, 2 → Medium, 3 → Low; the rest → No information. Criticality is not automatically derived. The action `allow` or `would_drop` is never presented as a block.

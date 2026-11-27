@@ -1,19 +1,25 @@
-# Paquetes 1.3.0
+[![Español](https://img.shields.io/badge/Language-Espa%C3%B1ol-39D3C5?style=for-the-badge)](PACKAGING.es.md)
 
-`python3 tools/build_deb.py` genera DEB con módulos privados `/usr/lib/jaltrix`, lanzador `/usr/bin/jaltrix`, menú, icono, AppStream, página man, documentación y licencias. No incluye motor, reglas comerciales ni activa servicios. `postinst` normaliza los permisos de directorios propios para actualizar instalaciones anteriores que eran escribibles por grupo; no cambia datos del usuario.
+<a id="paquetes-130"></a>
 
-`python3 tools/source_archive.py` genera el tarball para RPM/Arch. Excluye motores, imágenes de VM, bases privadas y documento de requisitos original. RPM se construye con `rpmbuild -bb packaging/rpm/jaltrix.spec`, colocando el tarball en SOURCES del topdir. Arch usa `packaging/arch/PKGBUILD` y tarball local con `makepkg` sin root. La receta local usa checksum SKIP; antes de distribuirla fuera de este árbol debe fijarse el hash del tarball final. No está publicada en AUR.
+# Packages 1.3.0
 
-Snort se detecta por configuración/`JALTRIX_ENGINE`, PATH, perfil administrado `/usr/local/lib/jaltrix-engine/bin/snort` o build de desarrollo. nftables/Polkit/iproute2 son capacidades opcionales de administración, no requisitos para abrir demo. Una distribución sin las dependencias gráficas especificadas no está soportada sólo por aceptar `all`/`noarch`.
+`python3 tools/build_deb.py` generates DEB with private modules `/usr/lib/jaltrix`, `/usr/bin/jaltrix` launcher, menu, icon, AppStream, man page, documentation and licenses. Does not include engine, commercial rule sets or activate services. `postinst` normalizes own directory permissions to upgrade previous installations that were group-writable; does not change user data.
 
-Datos y ajustes residen fuera del paquete, en XDG; remover/purgar el paquete no solicita borrar evidencia. Un recolector configurado por el usuario debe detenerse/deshabilitarse antes de remover los módulos. El sensor separado debe administrarse por separado; no se borra una instalación externa al quitar la GUI.
+`python3 tools/source_archive.py` generates the tarball for RPM/Arch. Excludes engines, VM images, private databases, and original requirements document. RPM is built with `rpmbuild -bb packaging/rpm/jaltrix.spec`, placing the tarball in SOURCES of the topdir. Arch uses `packaging/arch/PKGBUILD` and local tarball with `makepkg` without root. The local recipe uses SKIP checksum; Before distributing it outside this tree, the hash of the final tarball must be fixed. It is not published in AUR.
 
-Validaciones: desktop-file-validate, AppStream sin red, inspección de permisos/contenido DEB, instalación y actualización en máquinas de prueba. La matriz detalla el alcance GUI/motor por distribución. CI remoto está definido pero no se declara ejecutado hasta tener resultados de GitHub Actions.
+Snort is detected by configuration/`JALTRIX_ENGINE`, PATH, managed profile `/usr/local/lib/jaltrix-engine/bin/snort`, or development build. nftables/Polkit/iproute2 are optional management capabilities, not requirements to open demo. A distribution without the specified graphical dependencies is not supported just by accepting `all`/`noarch`.
 
-## Serie 1.0
+Data and settings reside outside the package, in XDG; removing/purging the package does not ask to delete evidence. A user-configured collector must be stopped/disabled before removing modules. The separate sensor must be administered separately; Removing the GUI does not delete an external installation.
 
-El paquete se llama `jaltrix`, reemplaza el paquete anterior y distribuye icono SVG escalable además del PNG. El logo completo SVG se incluye en la interfaz. Debian incorpora copyright con formato DEP-5 y changelog de distribución; los textos legales íntegros siguen disponibles dentro de la aplicación. El mantenedor usa la dirección noreply elegida, no correo personal.
+Validations: desktop-file-validate, AppStream without network, DEB content/permissions inspection, installation and update on test machines. The matrix details the GUI/engine scope by distribution. Remote CI is defined but is not declared executed until it has results from GitHub Actions.
 
-Fuentes y DEB normalizan tiempos con SOURCE_DATE_EPOCH. La receta Arch dentro de las fuentes sigue admitiendo construcción local; la receta preparada para publicar en `dist/PKGBUILD-1.3.0` incluye el SHA-256 concreto de ese tarball, evitando una referencia circular al hash de un archivo que contiene su propia receta.
+<a id="serie-10"></a>
 
-La versión se toma de `pyproject.toml` en los scripts de construcción; las recetas nativas declaran la misma versión. `assemble_release.py` exige evidencias de la versión actual, una huella del código probado, los checks completos y hashes de los artefactos verificados. No acepta informes históricos como sustituto de los controles actuales. El manifiesto y los hashes se generan después de construir y comprobar los paquetes, evitando referencias circulares.
+## Series 1.0
+
+The package is called `jaltrix`, it replaces the previous package and distributes scalable SVG icon in addition to the PNG. The full SVG logo is included in the interface. Debian incorporates copyright with DEP-5 format and distribution changelog; The full legal texts remain available within the application. The maintainer uses the chosen noreply address, not personal email.
+
+SOURCES and DEB normalize times with SOURCE_DATE_EPOCH. The Arch recipe within sources still supports local building; the recipe prepared for publication in `dist/PKGBUILD-1.3.0` includes the specific SHA-256 of that tarball, avoiding a circular reference to the hash of a file that contains its own recipe.
+
+The version is taken from `pyproject.toml` in the build scripts; native recipes declare the same version. `assemble_release.py` requires evidence of the current version, a fingerprint of the tested code, complete checks and hashes of the verified artifacts. Does not accept historical reports as a substitute for current controls. The manifest and hashes are generated after the packages are built and tested, avoiding circular references.

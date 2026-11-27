@@ -1,9 +1,17 @@
-# Contribuir
+[![Español](https://img.shields.io/badge/Language-Espa%C3%B1ol-39D3C5?style=for-the-badge)](CONTRIBUTING.es.md)
 
-Python >=3.11, PySide6 >=6.8,<7 y pytest. Ejecutar `QT_QPA_PLATFORM=offscreen QT_QUICK_BACKEND=software python3 -m pytest -q -ra`. Los tests de motor requieren Snort y reportan SKIP si no existe. No reemplazar un resultado real por un mock presentado como integración.
+<a id="contribuir"></a>
 
-Separar datos demo/live/replay, traducir cadenas de interfaz ES/EN, mantener GUI sin root y justificar permisos. Acompañar cambios funcionales con regresiones significativas y documentar limitaciones. No subir capturas privadas, credenciales, imágenes de VM ni binarios del motor. Las pruebas privilegiadas se ejecutan sólo en laboratorios propios y revisando su alcance; las de host requieren VM desechable.
+# Contribute
 
-Las contribuciones de código se distribuyen bajo GPL-3.0-or-later. Declarar procedencia y licencia de assets/dependencias añadidos. Revisar `SECURITY.md` antes de informar problemas sensibles.
+Python >=3.11, PySide6 >=6.8,<7 and pytest. Run `QT_QPA_PLATFORM=offscreen QT_QUICK_BACKEND=software python3 -m pytest -q -ra`. Engine tests require Snort and report SKIP if it does not exist. Do not replace a real result with a mock presented as an integration.
 
-Revisión estática: `ruff check src tests tools`; formato: `ruff format --check src tests tools`. La configuración versionada habilita F/E9. Las pruebas de paquetes se ejecutan en VMs desechables, nunca cambiando reglas de producción.
+Separate demo/live/replay data, translate ES/EN interface strings, maintain rootless GUI and justify permissions. Accompany functional changes with meaningful regression tests and document limitations. Do not upload private screenshots, credentials, VM images, or engine binaries. Privileged tests are carried out only in our own laboratories and their scope is reviewed; host ones require disposable VM.
+
+Code contributions are distributed under GPL-3.0-or-later. Declare provenance and license of added assets/dependencies. Review `SECURITY.md` before reporting sensitive issues.
+
+Static checks: `ruff check src tests tools`; format: `ruff format --check src tests tools`. The versioned configuration enables F/E9. Package tests run on disposable VMs, never changing production rules.
+
+## Documentation languages
+
+Write the default README and project documentation in American English. Maintain Latin American Spanish counterparts in `.es.md` files and keep both language buttons working. Update both languages when behavior or validation scope changes. `README.en.md` remains an English compatibility copy of `README.md`.

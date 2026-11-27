@@ -1,30 +1,40 @@
-# Cambio de identidad a JALTRIX 1.0.1
+[![Español](https://img.shields.io/badge/Language-Espa%C3%B1ol-39D3C5?style=for-the-badge)](MIGRATION.es.md)
 
-El nombre público del paquete, comando y módulo Python es `jaltrix`. El lanzador y el icono usan `io.github.LupoSysAdmin.Jaltrix`. El sensor administrado usa `jaltrix-sensor.service`, la cuenta `jaltrix-sensor`, `/etc/jaltrix`, `/var/log/jaltrix` y `/usr/local/lib/jaltrix-engine`.
+<a id="cambio-de-identidad-a-jaltrix-101"></a>
 
-Snort sigue siendo el motor externo de Cisco; su nombre y sus avisos legales se conservan. Cambiar la marca de esta aplicación no modifica licencias de terceros ni garantiza la disponibilidad legal de una marca.
+# Identity change to JALTRIX 1.0.1
 
-## Instalaciones nuevas
+The public name of the Python package, command, and module is `jaltrix`. The launcher and icon use `io.github.LupoSysAdmin.Jaltrix`. The managed sensor uses `jaltrix-sensor.service`, account `jaltrix-sensor`, `/etc/jaltrix`, `/var/log/jaltrix`, and `/usr/local/lib/jaltrix-engine`.
 
-No crean ningún identificador antiguo. Instalar el paquete JALTRIX no instala automáticamente el motor ni activa captura, firewall o EDR.
+Snort remains Cisco's external engine; Its name and legal notices are retained. Rebranding this app does not modify third-party licenses or guarantee the legal availability of a brand.
 
-## Actualización del paquete anterior
+<a id="instalaciones-nuevas"></a>
 
-1. Cerrar la interfaz y guardar una copia privada de los datos. En la versión 1.0.0: `snort-soc --backup /ruta/backup-antes-de-jaltrix.zip`. Guardar también la configuración administrada del sensor si existe.
-2. Detener temporalmente el recolector con `systemctl --user stop jaltrix-ingest.service`, si se utiliza. Esto no desactiva su arranque al iniciar sesión.
-3. Instalar `jaltrix_1.0.1-1_all.deb` con `sudo apt install ./jaltrix_1.0.1-1_all.deb`; en Fedora usar `sudo dnf install ./jaltrix-1.0.1-1.noarch.rpm`; en Arch `sudo pacman -U ./jaltrix-1.0.1-1-any.pkg.tar.zst`. El gestor sustituye `snort-soc-desktop`, retirando el comando y el menú antiguos.
-4. Si existe el sensor administrado anterior, ejecutar `jaltrix --migrate-system` y completar la autorización nativa. La migración conserva reglas, archivos, permisos, UID/GID, estado activo/detenido y arranque automático. La configuración externa `/etc/snort` no participa. Se guarda la unidad original y el estado en `/var/lib/jaltrix/migration-1.0.1-*`. Ante un error se intenta revertir los cambios y restaurar el servicio anterior. Si hay unidades personalizadas, overrides o conflictos de directorios/cuentas, se detiene para revisión sin fusionarlos a ciegas.
-5. Abrir `jaltrix`. Al usar el directorio predeterminado migra `$XDG_DATA_HOME/snort-soc-desktop` a `$XDG_DATA_HOME/jaltrix`, actualiza la unidad del recolector y mantiene sus preferencias de inicio. Si se detuvo manualmente en el paso 2, iniciarlo de nuevo desde la interfaz y revisar su salud. `--data-dir` explícito conserva la ruta elegida.
+## New installations
 
-Las rutas antiguas de datos/configuración/motor/logs se conservan como enlaces de compatibilidad **solo en instalaciones migradas**. Permiten abrir evidencias con rutas absolutas y conservar referencias externas. No borrarlos mientras existan referencias antiguas. No son paquetes adicionales ni una segunda instalación. La identidad de las alertas y los checkpoints se conserva: no se vuelven a importar las mismas líneas por el cambio de directorio.
+They do not create any old identifiers. Installing the JALTRIX package does not automatically install the engine or enable capture, firewall, or EDR.
 
-Si ambos directorios de datos existen y contienen conjuntos distintos, la migración se rechaza; ambos se conservan. Abrir el deseado con `--data-dir` y revisar/copiar datos antes de elegir uno como predeterminado. No combinar bases SQLite manualmente.
+<a id="actualización-del-paquete-anterior"></a>
 
-## Publicación
+## Update from previous package
 
-Los instaladores y ZIP actuales solo llevan JALTRIX en su nombre. Las referencias al identificador anterior se limitan a la migración, las relaciones de reemplazo de paquetes, las pruebas y la evidencia histórica. Son necesarias para actualizar correctamente; no se presenta el software como un producto oficial de Snort.
+1. Close the interface and save a private copy of the data. In version 1.0.0: `snort-soc --backup /ruta/backup-antes-de-jaltrix.zip`. Also save the managed sensor configuration if it exists.
+2. Temporarily stop the collector with `systemctl --user stop jaltrix-ingest.service`, if used. This does not disable its startup at login.
+3. Install `jaltrix_1.0.1-1_all.deb` with `sudo apt install ./jaltrix_1.0.1-1_all.deb`; on Fedora use `sudo dnf install ./jaltrix-1.0.1-1.noarch.rpm`; in Arch `sudo pacman -U ./jaltrix-1.0.1-1-any.pkg.tar.zst`. The manager replaces `snort-soc-desktop`, removing the old command and menu.
+4. If the previous managed sensor exists, run `jaltrix --migrate-system` and complete native authorization. The migration preserves rules, files, permissions, UID/GID, active/stopped state, and autostart. External configuration `/etc/snort` does not participate. The original unit and state are saved to `/var/lib/jaltrix/migration-1.0.1-*`. In the event of an error, an attempt is made to reverse the changes and restore the previous service. If there are custom units, overrides, or directory/account conflicts, it is stopped for review without blindly merging them.
+5. Open `jaltrix`. Using the default directory migrates `$XDG_DATA_HOME/snort-soc-desktop` to `$XDG_DATA_HOME/jaltrix`, updates the collector unit, and maintains its startup preferences. If you stopped it manually in step 2, start it again from the interface and check its health. Explicit `--data-dir` preserves the chosen path.
 
-Las compilaciones históricas de este equipo se archivaron bajo `.runtime/releases-before-jaltrix/`, excluido por Git y del tarball. No publicar esa carpeta. La release actual se prepara en `dist/JALTRIX-1.0.1/` y `dist/JALTRIX-1.0.1-release.zip`.
+Old data/config/engine/logs paths are preserved as compatibility links **on migrated installations only**. They allow you to open evidence with absolute paths and preserve external references. Do not delete them while old references exist. They are not additional packages or a second installation. The identity of the alerts and checkpoints is preserved: the same lines are not imported again due to the directory change.
+
+If both data directories exist and contain different sets, the migration is rejected; both are preserved. Open the desired one with `--data-dir` and review/copy data before choosing one as default. Do not combine SQLite databases manually.
+
+<a id="publicación"></a>
+
+## Publication
+
+Current installers and ZIPs only have JALTRIX in their name. References to the above identifier are limited to migration, package replacement relationships, testing, and historical evidence. They are necessary to update correctly; The software is not presented as an official Snort product.
+
+Historical builds from this machine were archived under `.runtime/releases-before-jaltrix/`, excluded by Git and the tarball. Do not publish that folder. The current release is prepared in `dist/JALTRIX-1.0.1/` and `dist/JALTRIX-1.0.1-release.zip`.
 
 ## English upgrade summary
 

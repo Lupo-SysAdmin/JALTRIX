@@ -1,4 +1,8 @@
-# Cambios
+[![Español](https://img.shields.io/badge/Language-Espa%C3%B1ol-39D3C5?style=for-the-badge)](CHANGELOG.es.md)
+
+<a id="cambios"></a>
+
+# Changes
 
 ## 1.3.0 — 2026-11-12
 
@@ -26,44 +30,44 @@
 
 ## 1.1.0 — 2026-11-09
 
-- Mapa mundial offline con marcadores, zoom, países y exploración paginada de alertas.
-- Totales geográficos sobre toda la consulta; distingue IP sin ubicación y demo sintética.
-- Importación GeoIP privada y persistente, con selección de la red más específica IPv4/IPv6.
-- Pestañas con contadores: categorías demo o clasificación original de Snort; filtro también aplicado a exportaciones y mapa.
-- Barra de estado del servicio local, modo, interfaz configurada, recolector y última alerta de la fuente.
-- Mejora de botones principales, diseño a 1080×720 y etiquetas ES/EN; cartografía Natural Earth con atribución.
+- Offline world map with markers, zoom, countries and paginated exploration of alerts.
+- Geographic totals over the entire query; distinguishes IP without location and synthetic demo.
+- Private and persistent GeoIP import, with selection of the most specific IPv4/IPv6 network.
+- Tabs with counters: demo categories or original Snort classification; filter also applied to exports and map.
+- Local service status bar, mode, configured interface, collector and last source alert.
+- Improved main buttons, 1080×720 layout and ES/EN labels; Natural Earth mapping with attribution.
 
 ## 1.0.1 — 2026-11-09
 
-- Añade Ctrl+Q mediante el atajo nativo de Qt para cerrar la ventana y liberar recursos.
-- Unifica paquete, comando, módulo Python, lanzador, AppStream y servicio con la marca JALTRIX.
-- Sustituye el paquete anterior mediante las relaciones de actualización nativas de DEB/RPM/Arch.
-- Migra datos sin modificar identidades de eventos/casos; conserva rutas antiguas mediante enlaces de compatibilidad.
-- Migra explícitamente sensor, cuenta de servicio y configuración, conservando reglas y estados de arranque/ejecución, con reversión ante errores.
-- Archiva compilaciones históricas fuera de la carpeta pública de distribución.
+- Add Ctrl+Q using the native Qt shortcut to close the window and free resources.
+- Unifies package, command, Python module, launcher, AppStream and service with JALTRIX branding.
+- Replaces the previous package using the native DEB/RPM/Arch update relationships.
+- Migrates data without modifying event/case identities; preserves old routes using compatibility links.
+- Explicitly migrates sensor, service account and configuration, preserving rules and boot/execution states, with rollback on errors.
+- Archive historical builds outside of the public distribution folder.
 
 ## 1.0.0 — 2026-11-09
 
-- Nueva identidad SVG aportada por Jan Herrera: logo completo e icono escalable de escudo.
-- Copias privadas de datos con snapshots de SQLite y restauración verificada, sin sobrescribir datos existentes.
-- Escritura serializada de checkpoints entre GUI y recolector; recuperación tras configuración de fuente inválida.
-- Revisión estática y formato uniforme, pruebas de actualización y ensayo de ingesta con rotaciones y reinicio.
-- Metadatos Debian completos, fuentes reproducibles, hashes e inventario de componentes directos.
-- Alcance estable: consola local de escritorio. EDR real y capacidades empresariales multiusuario quedan fuera de esta versión.
+- New SVG identity contributed by Jan Herrera: full logo and scalable shield icon.
+- Private data copies with SQLite snapshots and verified restore, without overwriting existing data.
+- Serialized writing of checkpoints between GUI and collector; recovery after invalid source configuration.
+- Static review and uniform format, update tests and ingestion test with rotations and restarts.
+- Complete Debian metadata, reproducible sources, hashes and direct component inventory.
+- Stable scope: local desktop console. True EDR and multi-user enterprise capabilities are left out of this release.
 
 ## 0.4.0 — 2026-11-09
 
-- Recolector systemd independiente, recuperación de log rotado y retención configurable.
-- Consultas SQL paginadas, filtros CIDR/SID/puerto y exportación completa en streaming.
-- Triage, notas, etiquetas, favoritos y excepciones temporales auditadas.
-- Explorador PCAP/PCAPNG, bytes, procedencia y replay real con conversión validada.
-- Telemetría de interfaz, topología observacional, mapeos ATT&CK manuales y GeoIP local.
-- Helper administrativo limitado: configurar sensor, validar/desplegar reglas y restaurar perfil.
-- Respuesta nftables temporal con política explícita, verificación, revocación y pruebas aisladas.
-- Metadata AppStream, manual y normalización de permisos de paquetes.
-- Escritorios reales en VMs Ubuntu, Parrot, Fedora y Arch; pruebas nativas en Kali.
-- EDR continúa no configurado y deshabilitado, conforme a la decisión del propietario.
+- Independent systemd collector, rotated log recovery and configurable retention.
+- Paginated SQL queries, CIDR/SID/port filters and full streaming export.
+- Triage, notes, tags, favorites and audited temporary exceptions.
+- PCAP/PCAPNG explorer, bytes, provenance and real replay with validated conversion.
+- Interface telemetry, observational topology, manual ATT&CK mappings and local GeoIP.
+- Limited administrative helper: configure sensor, validate/deploy rules and restore profile.
+- Temporary nftables response with explicit policy, verification, revocation and isolated tests.
+- AppStream metadata, manual and package permissions normalization.
+- Real desktops in Ubuntu, Parrot, Fedora and Arch VMs; native tests in Kali.
+- EDR remains unconfigured and disabled, according to the owner's decision.
 
 ## 0.3.3
 
-Identidad JALTRIX, emblema propio adaptado, créditos y avisos legales bilingües.
+JALTRIX identity, adapted emblem, credits and bilingual legal notices.

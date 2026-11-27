@@ -1,17 +1,23 @@
-# Instalación de JALTRIX 1.2.0
+[![Español](https://img.shields.io/badge/Language-Espa%C3%B1ol-39D3C5?style=for-the-badge)](TUTORIALS.es.md)
 
-Grabaciones reales de instalaciones nuevas, con indicaciones en español, sin audio y con pausas recortadas. Las acciones conservadas se reproducen a velocidad normal. Puedes pausar para copiar un comando. Desarrollador: Jan Herrera.
+<a id="instalación-de-jaltrix-120"></a>
 
-| Entorno observado | Motor del repositorio | Video Full HD |
+# Installing JALTRIX 1.2.0
+
+Real recordings of new installations, with instructions in Spanish, without audio and with cut pauses. Preserved actions are played at normal speed. You can pause to copy a command. Developer: Jan Herrera.
+
+| Observed environment | Repository Engine | Full HD Video |
 |---|---|---|
 | Kali Linux 2026.3 | Snort 3.12.2.0, DAQ 3.0.24 | [Kali — 2:48](https://github.com/Lupo-SysAdmin/JALTRIX/releases/download/v1.2.0/JALTRIX-Kali-tutorial.mp4) |
 | Parrot Security 7.4 | Snort 3.1.82.0, DAQ 3.0.22 | [Parrot — 3:05](https://github.com/Lupo-SysAdmin/JALTRIX/releases/download/v1.2.0/JALTRIX-Parrot-tutorial.mp4) |
 
-Los videos muestran la instalación del DEB, el primer inicio sin motor, la instalación separada de Snort, la creación del sensor con Polkit, el arranque, la conexión de alertas y la continuidad del recolector al cerrar la interfaz.
+The videos show the installation of the DEB, the first start without engine, the separate installation of Snort, the creation of the sensor with Polkit, the boot, the connection of alerts and the continuity of the collector when closing the interface.
 
-## Comandos de las instalaciones probadas
+<a id="comandos-de-las-instalaciones-probadas"></a>
 
-Desde el directorio que contiene el paquete descargado:
+## Commands for tested installations
+
+From the directory containing the downloaded package:
 
 ```sh
 sudo apt-get install -y ./jaltrix_1.2.0-1_all.deb
@@ -20,26 +26,28 @@ snort -V
 snort --daq-list
 ```
 
-Estos comandos corresponden a las versiones de Kali y Parrot indicadas. No se afirma que un paquete llamado `snort` sea Snort 3 en todas las distribuciones. Si el ejecutable no está en el PATH del escritorio, usa «Seleccionar motor…»; en estas instalaciones es `/usr/sbin/snort`.
+These commands correspond to the versions of Kali and Parrot indicated. A package called `snort` is not claimed to be Snort 3 on all distributions. If the executable is not in the desktop PATH, use "Select engine..."; in these installations it is `/usr/sbin/snort`.
 
-En la instalación nueva de Parrot, el paquete habilitó su propio `snort.service`. Se deshabilitó con `sudo systemctl disable --now snort.service` antes de crear `jaltrix-sensor.service`. **No detengas un sensor existente en uso**: puedes conectar su archivo de alertas conservando el servicio y las reglas.
+On the fresh installation of Parrot, the package enabled its own `snort.service`. It was disabled with `sudo systemctl disable --now snort.service` before creating `jaltrix-sensor.service`. **Do not stop an existing sensor in use**: you can connect its alert file while preserving the service and rules.
 
-## Prueba local reproducible
+<a id="prueba-local-reproducible"></a>
 
-Interfaz `lo`, HOME_NET `127.0.0.0/8` y esta regla:
+## Reproducible local test
+
+Interface `lo`, HOME_NET `127.0.0.0/8` and this rule:
 
 ```text
 alert udp any any -> any 19999 (msg:"JALTRIX - Prueba de conexion"; content:"JALTRIX_TEST"; sid:1000001; rev:1;)
 ```
 
-Genera tráfico sin privilegios:
+Generate unprivileged traffic:
 
 ```sh
 python3 -c 'import socket; s=socket.socket(socket.AF_INET, socket.SOCK_DGRAM); s.sendto(b"JALTRIX_TEST", ("127.0.0.1", 19999)); s.close()'
 ```
 
-En loopback se observaron dos alertas por envío, por entrada y salida. La regla no define prioridad: «Sin información» es el valor esperado. Una dirección loopback no debe producir marcadores GeoIP públicos.
+In loopback, two alerts were observed per send, for incoming and outgoing traffic. The rule does not define priority: "No information" is the expected value. A loopback address must not produce public GeoIP markers.
 
-Este perfil valida la conexión local. Para vigilar una red hay que elegir su interfaz, definir HOME_NET y cargar reglas adecuadas. El recolector arranca al iniciar sesión; el sensor puede arrancar con el sistema.
+This profile validates the local connection. To monitor a network you must choose its interface, define HOME_NET and load appropriate rules. The collector starts on login; The sensor can boot with the system.
 
-El encendido posterior se verificó después de grabar los tutoriales: ambos servicios se recuperaron y cada base pasó de cuatro a seis eventos al enviar otra prueba. Consulta [los resultados](VALIDATION.md).
+The subsequent power-up was verified after recording the tutorials: both services recovered and each database went from four to six events when sending another test. Check [the results](VALIDATION.md).

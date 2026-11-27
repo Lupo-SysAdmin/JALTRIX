@@ -1,21 +1,29 @@
-# Servicio del sensor — 1.2.0
+[![Español](https://img.shields.io/badge/Language-Espa%C3%B1ol-39D3C5?style=for-the-badge)](SERVICE.es.md)
 
-El [asistente de primer inicio](SETUP.md) puede crear un perfil nuevo con un Snort 3 instalado y reglas elegidas por el usuario. Se autoriza explícitamente y queda detenido.
+<a id="servicio-del-sensor--120"></a>
 
-En Servicio, **Administrar servicio real** sale de demo. Iniciar/detener controla exclusivamente `jaltrix-sensor.service`. **Iniciar con el sistema** habilita el arranque de forma independiente: detener no deshabilita el próximo arranque. El estado se confirma después de la operación; la consulta periódica no recrea el panel ni muestra un estado de carga por cada sondeo.
+# Sensor Service — 1.2.0
 
-GUI no root, autorización nativa Polkit, cuenta de sensor dedicada y capacidades limitadas. El paquete gráfico no instala motor ni activa captura. `tools/install_lab_sensor.py` es un instalador de laboratorio para el motor local; rechaza sobrescribir un perfil existente. El perfil administrado usa `/usr/local/lib/jaltrix-engine`, `/etc/jaltrix` y `/var/log/jaltrix/alert_json.txt`, separado de instalaciones ajenas.
+The [First Start Wizard](SETUP.md) can create a new profile with a Snort 3 installed and rules chosen by the user. It is explicitly authorized and is stopped.
 
-El perfil de laboratorio antiguo captura **loopback** con DAQ `afpacket`, regla de marcador benigno y checksum deshabilitado por offload local. No protege la LAN. Configurar interfaz/HOME_NET desde la GUI muestra diferencias, valida con Snort y solicita autenticación. Revisar reglas y visibilidad de tráfico antes de usar otra interfaz.
+In Service, **Manage real service** exits demo. Start/Stop exclusively controls `jaltrix-sensor.service`. **Boot with system** enables booting independently: stopping does not disable the next boot. The status is confirmed after the operation; The periodic query does not recreate the dashboard or display a loading status for each poll.
 
-## Recolector independiente
+Non-root GUI, native Polkit authorization, dedicated sensor account and limited capabilities. The GUI package does not install an engine or activate capture. `tools/install_lab_sensor.py` is a lab installer for the local engine; refuses to overwrite an existing profile. The managed profile uses `/usr/local/lib/jaltrix-engine`, `/etc/jaltrix`, and `/var/log/jaltrix/alert_json.txt`, separate from external installations.
 
-`jaltrix-ingest.service` es una unidad **de usuario**: sigue el archivo y actualiza SQLite con la GUI cerrada, arranca al iniciar sesión, sin listener de red. No requiere root y necesita permiso de lectura del log. El sensor puede arrancar al encender el sistema antes de esa sesión; son servicios distintos. No se habilita linger automáticamente.
+Old lab profile captures **loopback** with DAQ `afpacket`, benign marker rule and checksum disabled by local offload. It does not protect the LAN. Configure interface/HOME_NET from the GUI shows differences, validates with Snort and requests authentication. Review traffic rules and visibility before using another interface.
 
-Iniciar recolector escribe su configuración y habilita la unidad; detener no elimina su habilitación. Para deshabilitar: `systemctl --user disable --now jaltrix-ingest.service`. La GUI puede volver a conectar su fuente. Se utiliza un lock de escritor, checkpoint transaccional, salud y recuperación de rotación. Retención opcional 0–3650 días, donde 0 desactiva eliminación; protege eventos vinculados a casos. Consultar los límites de rotación en SECURITY.md.
+<a id="recolector-independiente"></a>
 
-## Evidencia
+## Independent collector
 
-En Kali: inicio/detención, enable/disable, autenticación nativa, alerta UDP benigna real, permisos y despliegue/rollback validados. Se restaura **detenido / arranque deshabilitado**; no se reinició el host del propietario. Recolector independiente y reinicio con checkpoint: PASS.
+`jaltrix-ingest.service` is a **user** unit: follows file and updates SQLite with GUI closed, boots on login, no network listener. It does not require root and requires log read permission. The sensor can be started by powering up the system before that session; They are different services. Linger is not automatically enabled.
 
-En Ubuntu KVM: arranque completo tras reboot con sensor y recolector habilitados, escritorio operativo y sin reimportación de eventos anteriores: PASS. La transición a DAQ afpacket se verificó con una alerta real y parada/reinicio de aproximadamente 0,16 segundos en esa VM; no es una garantía de latencia universal.
+Start collector writes its configuration and enables the unit; stopping does not remove its enablement. To disable: `systemctl --user disable --now jaltrix-ingest.service`. The GUI can reconnect your source. A writer lock, transactional checkpoint, health and rotation recovery are used. Optional retention 0–3650 days, where 0 disables deletion; protects events linked to cases. Check rotation limits at SECURITY.md.
+
+<a id="evidencia"></a>
+
+## Evidence
+
+In Kali: start/stop, enable/disable, native authentication, real benign UDP alert, permissions and validated deployment/rollback. Restored **stopped/boot disabled**; the owner host was not restarted. Independent collector and reset with checkpoint: PASS.
+
+On Ubuntu KVM: full boot after reboot with sensor and collector enabled, desktop operational and no reimport of previous events: PASS. The transition to DAQ afpacket was verified with a real alert and stop/restart of about 0.16 seconds on that VM; it is not a universal latency guarantee.

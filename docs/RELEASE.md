@@ -1,50 +1,70 @@
-# Publicación JALTRIX 1.3.0
+[![Español](https://img.shields.io/badge/Language-Espa%C3%B1ol-39D3C5?style=for-the-badge)](RELEASE.es.md)
 
-## Alcance de la versión estable
+<a id="publicación-jaltrix-130"></a>
 
-Consola **local, nativa y de un operador Linux**, con demo separada, investigación de alertas/capturas, recolección independiente, reglas y respuesta local autorizadas. Estable significa que las funciones documentadas superaron los controles de esta versión; no es una certificación comercial, legal o de detección completa.
+# JALTRIX 1.3.0 Release
 
-EDR real permanece fuera de alcance porque el propietario no dispone de proveedor. No se anuncia multiusuario/RBAC empresarial, aislamiento remoto, auditoría remota inmutable, cifrado propio, feed comercial de reglas ni soporte universal de distribuciones. MITRE es mapeo explícito del analista; GeoIP necesita un archivo local del operador. Estas capacidades se presentan con sus límites en UI y documentación.
+<a id="alcance-de-la-versión-estable"></a>
 
-## Novedades 1.3.0
+## Stable version scope
 
-Observabilidad local opcional: lectura de journald y registros existentes de auditd, una base adicional versionada y un servicio de usuario independiente. Las fuentes se habilitan de manera explícita y respetan los permisos del operador. El software no instala auditd, cambia sus reglas ni concede acceso administrativo automáticamente.
+**Local, native Linux console for a single operator**, with separate demo, alert/capture investigation, independent collection, rules and authorized local response. Stable means that the documented features passed the controls of this release; It is not a full commercial, legal or detection certification.
 
-La vista **Eventos del sistema** incorpora eventos paginados, equipos observados, configuración de fuentes y tres correlaciones SSH explicables. Permite abrir casos existentes con una cronología de evidencia protegida frente a la retención. Las coincidencias son hipótesis para investigar, con identidad y ventanas de tiempo verificables; no activan respuestas. Para cruzar Snort y el host se exige asociar expresamente la fuente local seleccionada. Ver [guía ES/EN](LOCAL_OBSERVABILITY.md).
+Real EDR remains out of scope because the owner has no provider. Multi-tenancy/enterprise RBAC, remote isolation, immutable remote auditing, self-encryption, commercial rules feed, and universal distribution support are not advertised. MITRE is explicit analyst mapping; GeoIP needs a local file from the operator. These capabilities are presented with their limits in UI and documentation.
 
-La actualización conserva las bases y checkpoints de Snort, los casos, las notas y la configuración anterior. Los paquetes llevan la misma identidad JALTRIX de la versión previa. Se comprueban las fuentes reales en laboratorio y se distinguen las pruebas sintéticas, las pruebas de paquetes y las del motor; resultados exactos en [VALIDATION.md](VALIDATION.md).
+<a id="novedades-130"></a>
 
-## Funciones incorporadas en 1.2.0
+## What's new 1.3.0
 
-Asistente de primer inicio ES/EN, detección de Snort 3, guía oficial para instalarlo si falta, conexión a sensores existentes y creación opcional de un servicio propio con validación de reglas. La conexión LIVE y la elección de demo se recuerdan. La instalación del motor sigue siendo manual; no se descarga ni ejecuta automáticamente. Ver [SETUP.md](SETUP.md).
+Optional local observability: reading journald and existing auditd logs, an additional versioned database, and a separate user service. Sources are enabled explicitly and respect the operator's permissions. The software does not automatically install auditd, change its rules, or grant administrative access.
 
-La creación nueva del sensor se probó con Snort real en Ubuntu: reglas inválidas rechazadas, perfil existente conservado, creación detenida/deshabilitada y alerta UDP benigna legible por el operador. El paquete no activa el servicio durante instalación o actualización. Además se completaron instalaciones nuevas con autorizaciones nativas y pruebas posteriores al encendido en Kali y Parrot; ver [validación](VALIDATION.md) y [tutoriales](TUTORIALS.md).
+The **System Events** view incorporates paged events, observed computers, feed configuration, and three explainable SSH mappings. Allows you to open existing cases with a timeline of evidence protected against retention. Matches are hypotheses to investigate, with verifiable identity and time windows; They do not trigger responses. To cross Snort and the host, it is required to expressly associate the selected local source. See [ES/EN guide](LOCAL_OBSERVABILITY.md).
 
-## Funciones incorporadas en 1.1.0
+The update preserves Snort databases and checkpoints, cases, notes and previous configuration. The packages carry the same JALTRIX identity as the previous version. Real sources are checked in the laboratory and synthetic tests, package tests and engine tests are distinguished; exact results in [VALIDATION.md](VALIDATION.md).
 
-Mapa mundial offline con marcadores, países y exploración paginada de alertas; base GeoIP local persistente; pestañas con contadores de clasificación; barra de estado y mejoras de legibilidad/acciones. Ver [GEOIP.md](GEOIP.md). Las localizaciones reales necesitan un CSV del operador; la cartografía de tierra viene incluida.
+<a id="funciones-incorporadas-en-120"></a>
 
-## Archivos que acompañan la publicación
+## Features added in 1.2.0
 
-- DEB para las plataformas Debian probadas, RPM para Fedora y paquete nativo Arch.
-- Tarball de **fuentes correspondientes** con licencias, SVG originales, herramientas, pruebas y CI.
-- SHA256SUMS, inventario de componentes directos y manifiesto de release.
-- README ES/EN, changelog, seguridad, instrucciones de backup, matriz y evidencias de pruebas.
+ES/EN first start wizard, Snort 3 detection, official guide to install it if it is missing, connection to existing sensors and optional creation of your own service with rule validation. The LIVE connection and the demo choice are remembered. Engine installation remains manual; it does not download or run automatically. See [SETUP.md](SETUP.md).
 
-Los paquetes no incluyen Snort modificado ni dependencias Qt redistribuidas. El motor se instala por separado. Para redistribuir el build local modificado del motor se necesita su paquete independiente de fuentes/parches/avisos; no añadir `.runtime` a la release.
+New sensor creation was tested with real Snort on Ubuntu: invalid rules rejected, existing profile preserved, creation stopped/disabled, and operator-readable benign UDP alert. The package does not activate the service during installation or update. Additionally, new installations were completed with native authorizations and post-power testing on Kali and Parrot; see [validation](VALIDATION.md) and [tutorials](TUTORIALS.md).
 
-## Actualización y cambio de nombre
+<a id="funciones-incorporadas-en-110"></a>
 
-La versión 1.0.1 usa `jaltrix` como paquete/comando, `io.github.LupoSysAdmin.Jaltrix` como identidad gráfica y `jaltrix-sensor.service` para el sensor administrado. Los paquetes declaran el reemplazo del paquete anterior. Leer [MIGRATION.md](MIGRATION.md) antes de actualizar; documenta copias, enlaces de compatibilidad, conservación de casos y migración explícita del sensor.
+## Features added in 1.1.0
 
-## Controles de publicación
+Offline world map with markers, countries and paginated browsing alerts; persistent local GeoIP database; tabs with classification counters; status bar and readability/actions improvements. See [GEOIP.md](GEOIP.md). Actual locations require a CSV from the operator; Land mapping is included.
 
-Ejecutar pytest con motor real donde esté disponible; revisión Ruff y formato; validación desktop/AppStream y lintian; instalación/upgrade/remove en la matriz; replay PCAP/PCAPNG; pruebas de respuesta en laboratorio y ensayo de ingesta prolongado. Registrar SKIP por motor ausente, no convertirlo en PASS. Los resultados exactos están en VALIDATION.md.
+<a id="archivos-que-acompañan-la-publicación"></a>
 
-`python3 tools/source_archive.py` produce un tarball reproducible con SOURCE_DATE_EPOCH. `python3 tools/build_deb.py` normaliza permisos y tiempos. El manifiesto de release verifica que la versión y los assets empaquetados correspondan al árbol probado. El checksum prueba integridad, no una firma de identidad.
+## Files that accompany the publication
 
-## Paso público del propietario
+- DEB for tested Debian platforms, RPM for Fedora and Arch native package.
+- Tarball of **corresponding sources** with licenses, original SVGs, tools, tests and CI.
+- SHA256SUMS, direct component inventory and release manifest.
+- README ES/EN, changelog, security, backup instructions, matrix and test evidence.
 
-Repositorio del proyecto: [Lupo-SysAdmin/JALTRIX](https://github.com/Lupo-SysAdmin/JALTRIX). Para cada publicación: activar Issues y Private Vulnerability Reporting, subir fuentes y ejecutar Actions, corregir cualquier fallo remoto antes de marcar la release pública, y adjuntar paquetes, fuentes, hashes y notas. No afirmar que el CI remoto pasó antes de observar su resultado. No subir claves, imágenes de VM, `.runtime`, bases, capturas privadas ni todo el directorio `artifacts` indiscriminadamente.
+The packages do not include modified Snort or redistributed Qt dependencies. The engine is installed separately. To redistribute the modified local build of the engine you need its separate source/patches/notices bundle; do not add `.runtime` to the release.
 
-Mantenedor: Jan Herrera. Identidad pública de paquete: `281252544+Lupo-SysAdmin@users.noreply.github.com`, elegida por el propietario para no exponer correo personal. No es un buzón de soporte. El botón GitHub y los metadatos de los paquetes apuntan al repositorio del proyecto.
+<a id="actualización-y-cambio-de-nombre"></a>
+
+## Update and name change
+
+Version 1.0.1 uses `jaltrix` as the package/command, `io.github.LupoSysAdmin.Jaltrix` as the graphical identity, and `jaltrix-sensor.service` for the managed sensor. The packages declare the replacement of the previous package. Read [MIGRATION.md](MIGRATION.md) before updating; documents copies, compatibility links, case preservation, and explicit sensor migration.
+
+<a id="controles-de-publicación"></a>
+
+## Publishing controls
+
+Run pytest with real engine where available; Ruff review and formatting; desktop/AppStream and lintian validation; install/upgrade/remove across the compatibility matrix; replay PCAP/PCAPNG; laboratory response tests and prolonged ingestion test. Register SKIP for absent engine, do not convert it into PASS. The exact results are at VALIDATION.md.
+
+`python3 tools/source_archive.py` produces a reproducible tarball with SOURCE_DATE_EPOCH. `python3 tools/build_deb.py` normalizes permissions and times. The release manifest verifies that the version and packaged assets correspond to the tested tree. The checksum proves integrity, not an identity signature.
+
+<a id="paso-público-del-propietario"></a>
+
+## Public release steps for the owner
+
+Project repository: [Lupo-SysAdmin/JALTRIX](https://github.com/Lupo-SysAdmin/JALTRIX). For each release: enable Issues and Private Vulnerability Reporting, upload sources and run Actions, fix any remote bugs before marking the public release, and attach packages, sources, hashes, and notes. Do not claim that the remote CI passed before observing its result. Do not upload keys, VM images, `.runtime`, databases, private screenshots or the entire `artifacts` directory indiscriminately.
+
+Maintainer: Jan Herrera. Public package identity: `281252544+Lupo-SysAdmin@users.noreply.github.com`, chosen by the owner to not expose personal mail. It is not a support mailbox. The GitHub button and package metadata point to the project repository.
