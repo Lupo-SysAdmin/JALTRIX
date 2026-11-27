@@ -1,5 +1,7 @@
 # JALTRIX
 
+[![Español](https://img.shields.io/badge/Language-Espa%C3%B1ol-39D3C5?style=for-the-badge)](README.es.md)
+
 **JALTRIX is a Linux desktop application that brings Snort 3 alerts and local system events together in a graphical investigation and response console.** It lets users explore suspicious activity, correlate evidence, manage cases, and administer the sensor through an interface available in Latin American Spanish and American English. It is designed for security analysts, system administrators, and learning labs.
 
 [Download 1.3.0](https://github.com/Lupo-SysAdmin/JALTRIX/releases/tag/v1.3.0) · [Kali and Parrot video tutorials (Spanish)](docs/TUTORIALS.md) · [GitHub Actions](https://github.com/Lupo-SysAdmin/JALTRIX/actions)
@@ -8,7 +10,7 @@ New installations open the **setup assistant**: detect Snort 3, follow official 
 
 <img src="design/branding/jaltrix-logo.svg" alt="JALTRIX" width="220">
 
-[Español](README.md) · English
+
 
 **Version 1.3.0**, an independent native Linux investigation and response console for Snort 3, developed by **Jan Herrera**. GPL-3.0-or-later. [Developer profile](https://github.com/Lupo-SysAdmin).
 
